@@ -1,5 +1,147 @@
 package Admin.ControlPanel.reports;
 
+import com.conference.dao.ConferenceDao;
+import com.conference.dao.RegistrationDao;
+import com.conference.dao.UserDao;
+import com.conference.model.Conference;
+import com.conference.model.Registration;
+import com.conference.model.RegistrationStatus;
+import com.conference.model.Role;
+import com.conference.model.User;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
+import javafx.stage.Stage;
+
+import java.io.IOException;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 public class PartRegistReportController {
+    @FXML
+    private TableView<User> participantList;
+    @FXML
+    private TableColumn<User, String> participantName;
+    @FXML
+    private TableView<Row> registrationTable;
+    @FXML
+    private TableColumn<Row, String> conferenceColumn;
+    @FXML
+    private TableColumn<Row, String> statusColumn;
+    @FXML
+    private ToggleButton lang;
+
+    /** One line of the right-hand table: a conference title and the participant's status in it. */
+    public record Row(String conference, String status) {}
+
+    private final ObservableList<User> participants = FXCollections.observableArrayList();
+    private final ObservableList<Row> rows = FXCollections.observableArrayList();
+
+    @FXML
+    private void initialize() {
+        participantName.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getFullName()));
+        participantList.setItems(participants);
+
+        conferenceColumn.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().conference()));
+        statusColumn.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().status()));
+        registrationTable.setItems(rows);
+        registrationTable.setPlaceholder(new Label("No registrations"));
+
+        loadParticipants();
+    }
+
+    private void loadParticipants() {
+        participants.clear();
+        try {
+            List<User> users = new UserDao().findAll().stream()
+                    .filter(u -> u.getRole() == Role.PARTICIPANT)
+                    .sorted(Comparator.comparing(User::getFullName))
+                    .toList();
+            participants.addAll(users);
+        } catch (RuntimeException e) {
+            showMessage(Alert.AlertType.ERROR, "Error", "Could not load participants: " + e.getMessage());
+        }
+    }
+
+    @FXML
+    private void view() {
+        User selected = participantList.getSelectionModel().getSelectedItem();
+        if (selected == null) {
+            showMessage(Alert.AlertType.WARNING, "No Selection", "Please select a participant first");
+            return;
+        }
+        loadRegistrations(selected);
+    }
+
+    private void loadRegistrations(User user) {
+        rows.clear();
+        try {
+            // conference id -> conference, so each registration can be looked up quickly
+            Map<Integer, Conference> conferencesById = ConferenceDao.getConferenceNames().stream()
+                    .collect(Collectors.toMap(Conference::getConferenceId, Function.identity()));
+
+            // confirmed first, then waitlisted; alphabetical within each group
+            List<Row> result = RegistrationDao.findAll().stream()
+                    .filter(r -> r.getUserId() == user.getUserId())
+                    .filter(r -> r.getStatus() == RegistrationStatus.CONFIRMED
+                            || r.getStatus() == RegistrationStatus.WAITLISTED)
+                    .filter(r -> conferencesById.containsKey(r.getConferenceId()))
+                    .sorted(Comparator.comparing(Registration::getStatus)
+                            .thenComparing(r -> conferencesById.get(r.getConferenceId()).getTitle()))
+                    .map(r -> new Row(
+                            conferencesById.get(r.getConferenceId()).getTitle(),
+                            statusText(r)))
+                    .toList();
+            rows.addAll(result);
+        } catch (RuntimeException e) {
+            showMessage(Alert.AlertType.ERROR, "Error", "Could not load registrations: " + e.getMessage());
+        }
+    }
+
+    private String statusText(Registration r) {
+        if (r.getStatus() == RegistrationStatus.WAITLISTED && r.getWaitlistPosition() != null)
+            return "Waitlisted (#" + r.getWaitlistPosition() + ")";
+        if (r.getStatus() == RegistrationStatus.WAITLISTED)
+            return "Waitlisted";
+        return "Confirmed";
+    }
+
+    @FXML
+    private void toggleLang() {
+        if (lang.isSelected())
+            System.out.println("English test");
+        else
+            System.out.println("French test");
+    }
+
+    @FXML
+    private void goBack(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/Admin/ControlPanel/AdministrativeReports.fxml"));
+            Parent root = loader.load();
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.setScene(new Scene(root));
+            stage.setTitle("Admin Reports");
+        } catch (IOException e) {
+            showMessage(Alert.AlertType.ERROR, "Error", "Could not return to the Admin Reports");
+        }
+    }
+
+    private void showMessage(Alert.AlertType type, String title, String message) {
+        Alert alert = new Alert(type);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
 }
