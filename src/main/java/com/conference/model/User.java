@@ -1,5 +1,6 @@
 package com.conference.model;
 
+/** The user class. */
 public class User {
     private int userId;
     private String fullName;

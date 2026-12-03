@@ -9,39 +9,39 @@
 <?import javafx.scene.text.Font?>
 
 <AnchorPane prefHeight="375.0" prefWidth="600.0" stylesheets="@../../../buttons.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Admin.ControlPanel.AdminReportsController">
-    <Label alignment="CENTER" layoutY="39.0" prefHeight="17.0" prefWidth="600.0" text="Administrative Reports">
+    <Label alignment="CENTER" layoutY="39.0" prefHeight="17.0" prefWidth="600.0" text="\%ui.administrative_reports">
         <font>
             <Font name="System Bold" size="18.0" />
         </font></Label>
-    <ToggleButton layoutX="495.0" layoutY="14.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="90.0" styleClass="language" text="Language" />
-    <Label alignment="CENTER" layoutY="66.0" prefHeight="17.0" prefWidth="600.0" text="Select a report to view" />
+    <ToggleButton layoutX="495.0" layoutY="14.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="90.0" styleClass="language" text="\%ui.language" />
+    <Label alignment="CENTER" layoutY="66.0" prefHeight="17.0" prefWidth="600.0" text="\%ui.select_a_report_to_view" />
    <VBox layoutX="199.0" layoutY="100.0" prefHeight="200.0" prefWidth="203.0">
       <children>
-         <Button mnemonicParsing="false" onAction="#conferenceOverview" prefHeight="30.0" prefWidth="203.0" styleClass="update" text="Conference Overview" textAlignment="CENTER">
+         <Button mnemonicParsing="false" onAction="#conferenceOverview" prefHeight="30.0" prefWidth="203.0" styleClass="update" text="\%ui.conference_overview" textAlignment="CENTER">
             <VBox.margin>
                <Insets bottom="5.0" />
             </VBox.margin></Button>
-         <Button mnemonicParsing="false" onAction="#confParticipantReport" prefHeight="30.0" prefWidth="203.0" styleClass="update" text="Conference Participant Report" textAlignment="CENTER">
+         <Button mnemonicParsing="false" onAction="#confParticipantReport" prefHeight="30.0" prefWidth="203.0" styleClass="update" text="\%ui.conference_participant_report" textAlignment="CENTER">
             <VBox.margin>
                <Insets bottom="5.0" />
             </VBox.margin></Button>
-         <Button mnemonicParsing="false" onAction="#waitingListReports" prefHeight="30.0" prefWidth="203.0" styleClass="update" text="Waiting-List Report" textAlignment="CENTER">
+         <Button mnemonicParsing="false" onAction="#waitingListReports" prefHeight="30.0" prefWidth="203.0" styleClass="update" text="\%ui.waiting_list_report" textAlignment="CENTER">
             <VBox.margin>
                <Insets bottom="5.0" />
             </VBox.margin></Button>
-         <Button mnemonicParsing="false" onAction="#registrationReports" prefHeight="30.0" prefWidth="203.0" styleClass="update" text="Participant Registration Report" textAlignment="CENTER">
+         <Button mnemonicParsing="false" onAction="#registrationReports" prefHeight="30.0" prefWidth="203.0" styleClass="update" text="\%ui.participant_registration_report" textAlignment="CENTER">
             <VBox.margin>
                <Insets bottom="5.0" />
             </VBox.margin></Button>
-         <Button mnemonicParsing="false" onAction="#conferenceOccupancy" prefHeight="30.0" prefWidth="203.0" styleClass="update" text="Conference Occupancy Report" textAlignment="CENTER">
+         <Button mnemonicParsing="false" onAction="#conferenceOccupancy" prefHeight="30.0" prefWidth="203.0" styleClass="update" text="\%ui.conference_occupancy_report" textAlignment="CENTER">
             <VBox.margin>
                <Insets bottom="5.0" />
             </VBox.margin></Button>
-         <Button mnemonicParsing="false" onAction="#unregisteredConference" prefHeight="30.0" prefWidth="203.0" styleClass="update" text="Unregistered Conference Report" textAlignment="CENTER">
+         <Button mnemonicParsing="false" onAction="#unregisteredConference" prefHeight="30.0" prefWidth="203.0" styleClass="update" text="\%ui.unregistered_conference_report" textAlignment="CENTER">
             <VBox.margin>
                <Insets />
             </VBox.margin></Button>
       </children></VBox>
-   <Button layoutX="533.0" layoutY="336.0" mnemonicParsing="false" onAction="#back" styleClass="logout" text="Return" />
-   <Label layoutX="447.0" layoutY="20.0" text="Admin" />
+   <Button layoutX="533.0" layoutY="336.0" mnemonicParsing="false" onAction="#back" styleClass="logout" text="\%ui.return" />
+   <Label layoutX="447.0" layoutY="20.0" text="\%ui.admin" />
 </AnchorPane>

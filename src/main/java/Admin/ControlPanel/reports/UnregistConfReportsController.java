@@ -1,5 +1,6 @@
 package Admin.ControlPanel.reports;
 
+import com.conference.i18n.I18n;
 import com.conference.dao.ConferenceDao;
 import com.conference.dao.RegistrationDao;
 import com.conference.model.Conference;
@@ -23,6 +24,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+/** The unregist conf reports controller class. */
 public class UnregistConfReportsController {
     @FXML
     private TableView<Conference> conferenceList;
@@ -48,7 +50,7 @@ public class UnregistConfReportsController {
         conferenceName.setCellValueFactory(
                 cell -> new SimpleStringProperty(cell.getValue().getTitle()));
         conferenceList.setItems(list);
-        conferenceList.setPlaceholder(new Label("Every conference has registrations"));
+        conferenceList.setPlaceholder(new Label(I18n.get("msg.every_conference_has_registrations")));
         loadConferenceList();
     }
 
@@ -69,7 +71,7 @@ public class UnregistConfReportsController {
                     .toList();
             list.addAll(unregistered);
         } catch (RuntimeException e) {
-            showMessage(Alert.AlertType.ERROR, "Error", "Could not load conferences: " + e.getMessage());
+            showMessage(Alert.AlertType.ERROR, I18n.get("msg.error"), I18n.get("msg.could_not_load_conferences"));
         }
     }
 
@@ -77,23 +79,21 @@ public class UnregistConfReportsController {
     private void view() {
         Conference selected = conferenceList.getSelectionModel().getSelectedItem();
         if (selected == null) {
-            showMessage(Alert.AlertType.WARNING, "No Selection", "Please select a conference first");
+            showMessage(Alert.AlertType.WARNING, I18n.get("msg.no_selection"), I18n.get("msg.please_select_a_conference_first"));
             return;
         }
 
-        titleLabel.setText("Title: " + selected.getTitle());
-        idLabel.setText("Conference ID: " + selected.getConferenceId());
-        startLabel.setText("Start: " + selected.getStartDateTime());
-        endLabel.setText("End: " + selected.getEndDateTime());
-        capacityLabel.setText("Capacity: " + selected.getCapacity());
+        titleLabel.setText(I18n.get("msg.title") + " " + selected.getTitle());
+        idLabel.setText(I18n.get("msg.conference_id") + " " + selected.getConferenceId());
+        startLabel.setText(I18n.get("msg.start") + " " + I18n.date(selected.getStartDateTime()));
+        endLabel.setText(I18n.get("msg.end") + " " + I18n.date(selected.getEndDateTime()));
+        capacityLabel.setText(I18n.get("msg.capacity") + " " + selected.getCapacity());
     }
 
     @FXML
     private void toggleLang() {
-        if (lang.isSelected())
-            System.out.println("English test");
-        else
-            System.out.println("French test");
+        I18n.toggle(lang.getScene().getRoot());
+        if (conferenceList.getSelectionModel().getSelectedItem() != null) view();
     }
 
     @FXML
@@ -102,10 +102,11 @@ public class UnregistConfReportsController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/Admin/ControlPanel/AdministrativeReports.fxml"));
             Parent root = loader.load();
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            stage.setScene(new Scene(root));
-            stage.setTitle("Admin Reports");
+            stage.setScene(new Scene(I18n.apply(root)));
+            stage.setTitle(I18n.get("msg.admin_reports"));
         } catch (IOException e) {
-            showMessage(Alert.AlertType.ERROR, "Error", "Could not return to the Admin Reports");
+            java.util.logging.Logger.getLogger(getClass().getName()).log(java.util.logging.Level.SEVERE, "screen load failed", e);
+            showMessage(Alert.AlertType.ERROR, I18n.get("msg.error"), I18n.get("msg.could_not_return_to_the_admin_reports"));
         }
     }
 

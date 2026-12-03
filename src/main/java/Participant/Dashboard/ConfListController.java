@@ -1,5 +1,8 @@
 package Participant.Dashboard;
 
+import com.conference.service.RegistrationService;
+import com.conference.service.ServiceException;
+import com.conference.i18n.I18n;
 import Participant.DashboardController;
 import com.conference.dao.ConferenceDao;
 import com.conference.dao.RegistrationDao;
@@ -24,6 +27,7 @@ import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.List;
 
+/** The conf list controller class. */
 public class ConfListController {
     private User currentUser;
     @FXML
@@ -67,10 +71,8 @@ public class ConfListController {
 
     @FXML
     public void toggleLang() {
-        if (lang.isSelected())
-            System.out.println("English test");
-        else
-            System.out.println("French test");
+        I18n.toggle(lang.getScene().getRoot());
+        if (conferenceList.getSelectionModel().getSelectedItem() != null) view();
     }
 
     @FXML
@@ -83,10 +85,11 @@ public class ConfListController {
             controller.setUser(currentUser);
 
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            stage.setScene(new Scene(root));
-            stage.setTitle("User Dashboard");
+            stage.setScene(new Scene(I18n.apply(root)));
+            stage.setTitle(I18n.get("msg.user_dashboard"));
         } catch (IOException e) {
-            showMessage(Alert.AlertType.ERROR, "Error", "Could not return to User Dashboard");
+            java.util.logging.Logger.getLogger(getClass().getName()).log(java.util.logging.Level.SEVERE, "screen load failed", e);
+            showMessage(Alert.AlertType.ERROR, I18n.get("msg.error"), I18n.get("msg.could_not_return_to_user_dashboard"));
         }
     }
 
@@ -94,67 +97,43 @@ public class ConfListController {
     public void view() {
         Conference selected = conferenceList.getSelectionModel().getSelectedItem();
         if (selected == null) {
-            showMessage(Alert.AlertType.WARNING, "No Selection", "Please select a conference first");
+            showMessage(Alert.AlertType.WARNING, I18n.get("msg.no_selection"), I18n.get("msg.please_select_a_conference_first"));
             return;
         }
         int confirmedParticipants = RegistrationDao.findRegistCountById(selected.getConferenceId());
         int availableSeats = selected.getCapacity() - confirmedParticipants;
 
-        titleLabel.setText("Title: " + selected.getTitle());
-        idLabel.setText("Conference ID: " + selected.getConferenceId());
-        startLabel.setText("Start: " + selected.getStartDateTime());
-        endLabel.setText("End: " + selected.getEndDateTime());
-        capacityLabel.setText("Capacity: " + selected.getCapacity());
-        confirmedLabel.setText("Confirmed Participants: " + confirmedParticipants);
+        titleLabel.setText(I18n.get("msg.title") + " " + selected.getTitle());
+        idLabel.setText(I18n.get("msg.conference_id") + " " + selected.getConferenceId());
+        startLabel.setText(I18n.get("msg.start") + " " + I18n.date(selected.getStartDateTime()));
+        endLabel.setText(I18n.get("msg.end") + " " + I18n.date(selected.getEndDateTime()));
+        capacityLabel.setText(I18n.get("msg.capacity") + " " + selected.getCapacity());
+        confirmedLabel.setText(I18n.get("msg.confirmed_participants") + " " + confirmedParticipants);
         if(availableSeats > 0)
-            availableLabel.setText("Available Seats: " + availableSeats);
+            availableLabel.setText(I18n.get("msg.available_seats") + " " + availableSeats);
         else
-            availableLabel.setText("Available Seats: " + "Full");
+            availableLabel.setText(I18n.get("msg.available_seats") + " " + I18n.get("msg.full"));
     }
 
     @FXML
     private void register() {
         Conference selected = conferenceList.getSelectionModel().getSelectedItem();
         if (selected == null) {
-            showMessage(Alert.AlertType.WARNING, "No Selection", "Please select a conference first");
+            showMessage(Alert.AlertType.WARNING, I18n.get("msg.no_selection"), I18n.get("msg.please_select_a_conference_first"));
             return;
         }
         try {
-            int userId = currentUser.getUserId();
-            int conferenceId = selected.getConferenceId();
-            String status = RegistrationDao.findStatus(conferenceId,userId);
-            if (status != null && (status.equalsIgnoreCase("CONFIRMED") || status.equalsIgnoreCase("WAITLISTED"))) {
-                showMessage(Alert.AlertType.WARNING,"Already Registered","You already have a registration for this conference");
-                return;
-            }
-
-            int confirmedParticipants = RegistrationDao.findRegistCountById(conferenceId);
-            Integer waitingListPos = 0;
-            LocalDateTime now = LocalDateTime.now();
-            RegistrationStatus newStatus;
-
-            if (confirmedParticipants >= selected.getCapacity()) {
-                RegistrationDao.updateWLPos(conferenceId);
-                waitingListPos = RegistrationDao.findHighestWLPos(conferenceId) + 1;
-                newStatus = RegistrationStatus.WAITLISTED;
-            } else {
-                newStatus = RegistrationStatus.CONFIRMED;
-                waitingListPos = null;
-            }
-            if("CANCELLED".equalsIgnoreCase(status))
-                RegistrationDao.updateStatus(userId, conferenceId, newStatus, waitingListPos);
-            else {
-                Registration regist = new Registration(0, userId, conferenceId, newStatus, waitingListPos, now.toString());
-                RegistrationDao.create(regist);
-            }
-
-            if (newStatus == RegistrationStatus.CONFIRMED)
-                showMessage(Alert.AlertType.INFORMATION, "Registration Successful", "You are now confirmed for this conference");
+            RegistrationStatus result = new RegistrationService()
+                    .register(currentUser.getUserId(), selected.getConferenceId());
+            if (result == RegistrationStatus.CONFIRMED)
+                showMessage(Alert.AlertType.INFORMATION, I18n.get("msg.registration_successful"), I18n.get("msg.you_are_now_confirmed_for_this_conference"));
             else
-                showMessage(Alert.AlertType.INFORMATION, "Waitlisted", "The conference is full. You have been added to the waiting list at position " + waitingListPos);
-        }
-        catch (DataAccessException e) {
-            showMessage(Alert.AlertType.ERROR, "Registration Error", "Could not register for this conference: " + e.getMessage());
+                showMessage(Alert.AlertType.INFORMATION, I18n.get("msg.waitlisted_2"), I18n.get("msg.the_conference_is_full_you_have_been_added_to_the_waiting_list_at_position") + " "
+                        + RegistrationDao.findWLPos(selected.getConferenceId(), currentUser.getUserId()));
+        } catch (ServiceException e) {
+            showMessage(Alert.AlertType.WARNING, I18n.get("msg.registration"), I18n.get(e.getMessage()));
+        } catch (DataAccessException e) {
+            showMessage(Alert.AlertType.ERROR, I18n.get("msg.registration_error"), I18n.get("msg.could_not_register_for_this_conference"));
         }
         view();
     }

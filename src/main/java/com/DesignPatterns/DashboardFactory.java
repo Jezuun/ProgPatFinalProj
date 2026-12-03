@@ -1,7 +1,9 @@
 package com.DesignPatterns;
 
+import com.conference.i18n.I18n;
 import com.conference.model.Role;
 
+/** The dashboard factory class. */
 public class DashboardFactory {
     public static String getPath(Role role) {
         if(role == Role.ADMINISTRATOR)
@@ -11,7 +13,7 @@ public class DashboardFactory {
 
     public static String getDashboardTitle(Role role) {
         if(role == Role.ADMINISTRATOR)
-            return "Admin Control Panel";
-        return "Dashboard";
+            return I18n.get("msg.admin_control_panel");
+        return I18n.get("msg.dashboard");
     }
 }

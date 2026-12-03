@@ -1,5 +1,6 @@
 package Participant;
 
+import com.conference.i18n.I18n;
 import Participant.Dashboard.ConfListController;
 import Participant.Dashboard.MyProfileController;
 import Participant.Dashboard.MyRegistsController;
@@ -16,6 +17,7 @@ import javafx.stage.Stage;
 import javafx.event.ActionEvent;
 import java.io.IOException;
 
+/** The dashboard controller class. */
 public class DashboardController {
     private User currentUser;
     @FXML
@@ -29,35 +31,33 @@ public class DashboardController {
 
     @FXML
     private void logOut(ActionEvent event) {
-        openScreen(event, "/fxml/Login.fxml", "Login", "Could not log out.", 0);
+        openScreen(event, "/fxml/Login.fxml", I18n.get("msg.login"), I18n.get("msg.could_not_log_out"), 0);
     }
 
     @FXML
     private void viewConferences(ActionEvent event) {
-        openScreen(event, "/fxml/Participant/Dashboard/ConferenceList.fxml", "Conference List", "Could not open Conference List.", 1);
+        openScreen(event, "/fxml/Participant/Dashboard/ConferenceList.fxml", I18n.get("msg.conference_list"), I18n.get("msg.could_not_open_conference_list"), 1);
     }
 
     @FXML
     private void myRegistrations(ActionEvent event) {
-        openScreen(event, "/fxml/Participant/Dashboard/MyRegistrations.fxml", "Registrations List", "Could not open Registrations List.", 2);
+        openScreen(event, "/fxml/Participant/Dashboard/MyRegistrations.fxml", I18n.get("msg.registrations_list"), I18n.get("msg.could_not_open_registrations_list"), 2);
     }
 
     @FXML
     private void myWaitingList(ActionEvent event) {
-        openScreen(event, "/fxml/Participant/Dashboard/MyWaitingList.fxml", "Waiting-List", "Could not open Waiting-List.", 3);
+        openScreen(event, "/fxml/Participant/Dashboard/MyWaitingList.fxml", I18n.get("msg.waiting_list"), I18n.get("msg.could_not_open_waiting_list"), 3);
     }
 
     @FXML
     private void myProfile(ActionEvent event) {
-        openScreen(event, "/fxml/Participant/Dashboard/MyProfile.fxml", "Profile", "Could not open Profile.", 4);
+        openScreen(event, "/fxml/Participant/Dashboard/MyProfile.fxml", I18n.get("msg.profile"), I18n.get("msg.could_not_open_profile"), 4);
     }
 
     @FXML
     public void toggleLang() {
-        if (lang.isSelected())
-            System.out.println("English test");
-        else
-            System.out.println("French test");
+        I18n.toggle(lang.getScene().getRoot());
+        setUser(currentUser);
     }
 
     private void showMessage(Alert.AlertType type, String title, String message) {
@@ -71,7 +71,6 @@ public class DashboardController {
     private void openScreen(ActionEvent event, String fxmlPath, String title, String errorMsg, int button) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
-            System.out.println(getClass().getResource(fxmlPath));
             Parent root = loader.load();
 
             switch(button) {
@@ -101,15 +100,16 @@ public class DashboardController {
             }
 
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            stage.setScene(new Scene(root));
+            stage.setScene(new Scene(I18n.apply(root)));
             stage.setTitle(title);
         } catch (IOException e) {
-            showMessage(Alert.AlertType.ERROR, "Error", errorMsg);
+            java.util.logging.Logger.getLogger(getClass().getName()).log(java.util.logging.Level.SEVERE, "screen load failed", e);
+            showMessage(Alert.AlertType.ERROR, I18n.get("msg.error"), errorMsg);
         }
     }
 
     public void setUser(User user) {
-        name.setText("Name: " + user.getFullName());
+        name.setText(I18n.get("msg.name") + " " + user.getFullName());
         currentUser = user;
     }
 }

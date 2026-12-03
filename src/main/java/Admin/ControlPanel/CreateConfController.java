@@ -1,5 +1,8 @@
 package Admin.ControlPanel;
 
+import com.conference.service.ConferenceService;
+import com.conference.service.Session;
+import com.conference.i18n.I18n;
 import com.conference.dao.ConferenceDao;
 import com.conference.model.Conference;
 import javafx.event.ActionEvent;
@@ -16,6 +19,7 @@ import javafx.stage.Stage;
 import java.io.IOException;
 
 
+/** The create conf controller class. */
 public class CreateConfController {
     @FXML
     private TextField title;
@@ -31,7 +35,7 @@ public class CreateConfController {
     private TextField capacity;
     @FXML
     private TextField locationField;
-    private ConferenceDao conferenceDao = new ConferenceDao();
+    
 
     @FXML
     private void create(ActionEvent event) {
@@ -42,7 +46,7 @@ public class CreateConfController {
 
         if(conferenceTitle.isEmpty() || conferenceLocation.isEmpty() || startClock.isEmpty()
                 || endClock.isEmpty() || startDate.getValue() == null || endDate.getValue() == null){
-            showMessage(Alert.AlertType.ERROR, "Error", "Please fill out all the inputs");
+            showMessage(Alert.AlertType.ERROR, I18n.get("msg.error"), I18n.get("msg.please_fill_out_all_the_inputs"));
             return;
         }
 
@@ -50,16 +54,16 @@ public class CreateConfController {
         try {
             conferenceCapacity = Integer.parseInt(capacity.getText().trim());
         } catch (NumberFormatException e) {
-            showMessage(Alert.AlertType.ERROR, "Error", "Capacity must be a whole number.");
+            showMessage(Alert.AlertType.ERROR, I18n.get("msg.error"), I18n.get("msg.capacity_must_be_a_whole_number"));
             return;
         }
         if (conferenceCapacity <= 0) {
-            showMessage(Alert.AlertType.ERROR, "Error", "Capacity must be more than 0.");
+            showMessage(Alert.AlertType.ERROR, I18n.get("msg.error"), I18n.get("msg.capacity_must_be_more_than_0"));
             return;
         }
 
         if (!isValidTime(startClock) || !isValidTime(endClock)) {
-            showMessage(Alert.AlertType.ERROR, "Error", "Times must look like 09:00");
+            showMessage(Alert.AlertType.ERROR, I18n.get("msg.error"), I18n.get("msg.times_must_look_like_09_00"));
             return;
         }
 
@@ -67,20 +71,20 @@ public class CreateConfController {
         String conferenceEnd = endDate.getValue() + "T" + endClock + ":00";
 
         if (conferenceEnd.compareTo(conferenceStart) <= 0) {
-            showMessage(Alert.AlertType.ERROR, "Error", "The end must be after the start.");
+            showMessage(Alert.AlertType.ERROR, I18n.get("msg.error"), I18n.get("msg.the_end_must_be_after_the_start"));
             return;
         }
 
         try {
             Conference conference = new Conference(0, conferenceTitle, conferenceCapacity,
                     conferenceStart, conferenceEnd, conferenceLocation);
-            conferenceDao.create(conference);
+            new ConferenceService().create(Session.getUser(), conference);
         } catch (RuntimeException e) {
-            showMessage(Alert.AlertType.ERROR, "Error", "Could not create the conference: " + e.getMessage());
+            showMessage(Alert.AlertType.ERROR, I18n.get("msg.error"), I18n.get("msg.could_not_create_the_conference"));
             return;
         }
 
-        showMessage(Alert.AlertType.INFORMATION, "Conference Created", "The conference was saved.");
+        showMessage(Alert.AlertType.INFORMATION, I18n.get("msg.conference_created"), I18n.get("msg.the_conference_was_saved"));
         title.clear();
         startDate.setValue(null);
         startTime.clear();
@@ -96,10 +100,11 @@ public class CreateConfController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/Admin/adminControlPanel.fxml"));
             Parent root = loader.load();
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            stage.setScene(new Scene(root));
-            stage.setTitle("Admin Control Panel");
+            stage.setScene(new Scene(I18n.apply(root)));
+            stage.setTitle(I18n.get("msg.admin_control_panel"));
         } catch (IOException e) {
-            showMessage(Alert.AlertType.ERROR, "Error", "Could not open the screen.");
+            java.util.logging.Logger.getLogger(getClass().getName()).log(java.util.logging.Level.SEVERE, "screen load failed", e);
+            showMessage(Alert.AlertType.ERROR, I18n.get("msg.error"), I18n.get("msg.could_not_open_the_screen"));
         }
     }
 

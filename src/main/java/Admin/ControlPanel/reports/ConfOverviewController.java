@@ -1,5 +1,6 @@
 package Admin.ControlPanel.reports;
 
+import com.conference.i18n.I18n;
 import com.conference.dao.ConferenceDao;
 import com.conference.dao.RegistrationDao;
 import com.conference.model.Conference;
@@ -18,6 +19,7 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.util.List;
 
+/** The conf overview controller class. */
 public class ConfOverviewController {
     @FXML
     private TableView<Conference> conferenceList;
@@ -59,10 +61,8 @@ public class ConfOverviewController {
 
     @FXML
     private void toggleLang() {
-        if (lang.isSelected())
-            System.out.println("English test");
-        else
-            System.out.println("French test");
+        I18n.toggle(lang.getScene().getRoot());
+        if (conferenceList.getSelectionModel().getSelectedItem() != null) view();
     }
 
     @FXML
@@ -71,10 +71,11 @@ public class ConfOverviewController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/Admin/ControlPanel/AdministrativeReports.fxml"));
             Parent root = loader.load();
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            stage.setScene(new Scene(root));
-            stage.setTitle("Admin Reports");
+            stage.setScene(new Scene(I18n.apply(root)));
+            stage.setTitle(I18n.get("msg.admin_reports"));
         } catch (IOException e) {
-            showMessage(Alert.AlertType.ERROR, "Error", "Could not return to the Admin Reports");
+            java.util.logging.Logger.getLogger(getClass().getName()).log(java.util.logging.Level.SEVERE, "screen load failed", e);
+            showMessage(Alert.AlertType.ERROR, I18n.get("msg.error"), I18n.get("msg.could_not_return_to_the_admin_reports"));
         }
     }
 
@@ -82,22 +83,22 @@ public class ConfOverviewController {
     public void view() {
         Conference selected = conferenceList.getSelectionModel().getSelectedItem();
         if (selected == null) {
-            showMessage(Alert.AlertType.WARNING, "No Selection", "Please select a conference first");
+            showMessage(Alert.AlertType.WARNING, I18n.get("msg.no_selection"), I18n.get("msg.please_select_a_conference_first"));
             return;
         }
         int confirmedParticipants = RegistrationDao.findRegistCountById(selected.getConferenceId());
         int availableSeats = selected.getCapacity() - confirmedParticipants;
 
-        titleLabel.setText("Title: " + selected.getTitle());
-        idLabel.setText("Conference ID: " + selected.getConferenceId());
-        startLabel.setText("Start: " + selected.getStartDateTime());
-        endLabel.setText("End: " + selected.getEndDateTime());
-        capacityLabel.setText("Capacity: " + selected.getCapacity());
-        confirmedLabel.setText("Confirmed Participants: " + confirmedParticipants);
+        titleLabel.setText(I18n.get("msg.title") + " " + selected.getTitle());
+        idLabel.setText(I18n.get("msg.conference_id") + " " + selected.getConferenceId());
+        startLabel.setText(I18n.get("msg.start") + " " + I18n.date(selected.getStartDateTime()));
+        endLabel.setText(I18n.get("msg.end") + " " + I18n.date(selected.getEndDateTime()));
+        capacityLabel.setText(I18n.get("msg.capacity") + " " + selected.getCapacity());
+        confirmedLabel.setText(I18n.get("msg.confirmed_participants") + " " + confirmedParticipants);
         if (availableSeats > 0)
-            availableLabel.setText("Available Seats: " + availableSeats);
+            availableLabel.setText(I18n.get("msg.available_seats") + " " + availableSeats);
         else
-            availableLabel.setText("Available Seats: " + "Full");
+            availableLabel.setText(I18n.get("msg.available_seats") + " " + I18n.get("msg.full"));
     }
 
     private void showMessage(Alert.AlertType type, String title, String message) {

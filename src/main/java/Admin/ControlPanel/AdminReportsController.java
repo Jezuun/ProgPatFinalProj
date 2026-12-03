@@ -1,5 +1,7 @@
 package Admin.ControlPanel;
 
+import com.conference.service.Session;
+import com.conference.i18n.I18n;
 import Admin.ControlPanel.reports.*;
 import com.conference.model.User;
 import javafx.event.ActionEvent;
@@ -14,6 +16,7 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
+/** The admin reports controller class. */
 public class AdminReportsController {
     @FXML
     private ToggleButton lang;
@@ -21,45 +24,42 @@ public class AdminReportsController {
     @FXML
 
     public void toggleLang() {
-        if (lang.isSelected())
-            System.out.println("English test");
-        else
-            System.out.println("French test");
+        I18n.toggle(lang.getScene().getRoot());
     }
 
     @FXML
     private void back(ActionEvent event) {
-        openScreen(event, "/fxml/Admin/adminControlPanel.fxml", "Admin Control Panel", "Could not open Admin Control Panel");
+        openScreen(event, "/fxml/Admin/adminControlPanel.fxml", I18n.get("msg.admin_control_panel"), I18n.get("msg.could_not_open_admin_control_panel"));
     }
 
     @FXML
     private void conferenceOverview(ActionEvent event) {
-        openScreen(event, "/fxml/Admin/ControlPanel/reports/ConferenceOverview.fxml", "Conference Overview", "Could not open Conference Overview");
+        openScreen(event, "/fxml/Admin/ControlPanel/reports/ConferenceOverview.fxml", I18n.get("msg.conference_overview"), I18n.get("msg.could_not_open_conference_overview"));
     }
 
     @FXML
     private void confParticipantReport(ActionEvent event) {
-        openScreen(event, "/fxml/Admin/ControlPanel/reports/ConferenceParticipantReport.fxml", "Conference Participant Report", "Could not open Conference Participant Report");
+        openScreen(event, "/fxml/Admin/ControlPanel/reports/ConferenceParticipantReport.fxml", I18n.get("msg.conference_participant_report"), I18n.get("msg.could_not_open_conference_participant_report"));
     }
 
     @FXML
     private void waitingListReports(ActionEvent event) {
-        openScreen(event, "/fxml/Admin/ControlPanel/reports/WaitingListReport.fxml", "Waiting List Report", "Could not open Waiting List Report");
+        openScreen(event, "/fxml/Admin/ControlPanel/reports/WaitingListReport.fxml", I18n.get("msg.waiting_list_report"), I18n.get("msg.could_not_open_waiting_list_report"));
     }
 
     @FXML
     private void registrationReports(ActionEvent event) {
-        openScreen(event, "/fxml/Admin/ControlPanel/reports/ParticipantRegistrationReport.fxml", "Participant Registration Report", "Could not open Participant Registration Report");
+        openScreen(event, "/fxml/Admin/ControlPanel/reports/ParticipantRegistrationReport.fxml", I18n.get("msg.participant_registration_report"), I18n.get("msg.could_not_open_participant_registration_report"));
     }
 
     @FXML
     private void conferenceOccupancy(ActionEvent event) {
-        openScreen(event, "/fxml/Admin/ControlPanel/reports/ConferenceOccupancyReport.fxml", "Conference Occupancy Report", "Could not open Conference Occupancy Report");
+        openScreen(event, "/fxml/Admin/ControlPanel/reports/ConferenceOccupancyReport.fxml", I18n.get("msg.conference_occupancy_report"), I18n.get("msg.could_not_open_conference_occupancy_report"));
     }
 
     @FXML
     private void unregisteredConference(ActionEvent event) {
-        openScreen(event, "/fxml/Admin/ControlPanel/reports/UnregisteredConferenceReport.fxml", "Unregistered Conference Report", "Could not open The Unregistered Conference Reports");
+        openScreen(event, "/fxml/Admin/ControlPanel/reports/UnregisteredConferenceReport.fxml", I18n.get("msg.unregistered_conference_report"), I18n.get("msg.could_not_open_the_unregistered_conference_reports"));
     }
 
 
@@ -72,15 +72,18 @@ public class AdminReportsController {
     }
 
     private void openScreen(ActionEvent event, String fxmlPath, String title, String errorMsg) {
+        if (!fxmlPath.equals("/fxml/Login.fxml")) {
+            Session.requireAdmin(Session.getUser());
+        }
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
-            System.out.println(getClass().getResource(fxmlPath));
             Parent root = loader.load();
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            stage.setScene(new Scene(root));
+            stage.setScene(new Scene(I18n.apply(root)));
             stage.setTitle(title);
         } catch (IOException e) {
-            showMessage(Alert.AlertType.ERROR, "Error", errorMsg);
+            java.util.logging.Logger.getLogger(getClass().getName()).log(java.util.logging.Level.SEVERE, "screen load failed", e);
+            showMessage(Alert.AlertType.ERROR, I18n.get("msg.error"), errorMsg);
         }
     }
 }

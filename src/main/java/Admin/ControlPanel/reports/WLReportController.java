@@ -1,5 +1,6 @@
 package Admin.ControlPanel.reports;
 
+import com.conference.i18n.I18n;
 import Participant.DashboardController;
 import com.conference.dao.ConferenceDao;
 import com.conference.dao.RegistrationDao;
@@ -24,6 +25,7 @@ import java.io.IOException;
 import java.util.Comparator;
 import java.util.List;
 
+/** The wlreport controller class. */
 public class WLReportController {
     @FXML
     private TableView<Conference> conferenceList;
@@ -63,10 +65,11 @@ public class WLReportController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/Admin/ControlPanel/AdministrativeReports.fxml"));
             Parent root = loader.load();
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            stage.setScene(new Scene(root));
-            stage.setTitle("Admin Reports");
+            stage.setScene(new Scene(I18n.apply(root)));
+            stage.setTitle(I18n.get("msg.admin_reports"));
         } catch (IOException e) {
-            showMessage(Alert.AlertType.ERROR, "Error", "Could not return to Admin Reports");
+            java.util.logging.Logger.getLogger(getClass().getName()).log(java.util.logging.Level.SEVERE, "screen load failed", e);
+            showMessage(Alert.AlertType.ERROR, I18n.get("msg.error"), I18n.get("msg.could_not_return_to_admin_reports"));
         }
     }
 
@@ -75,7 +78,7 @@ public class WLReportController {
         registList.clear();
         Conference selected = conferenceList.getSelectionModel().getSelectedItem();
         if (selected == null) {
-            showMessage(Alert.AlertType.WARNING, "No Selection", "Please select a conference first");
+            showMessage(Alert.AlertType.WARNING, I18n.get("msg.no_selection"), I18n.get("msg.please_select_a_conference_first"));
             return;
         }
         List<Registration> registrations = RegistrationDao.findRegisteredParticipants(selected.getConferenceId());
@@ -91,10 +94,7 @@ public class WLReportController {
 
     @FXML
     public void toggleLang() {
-        if (lang.isSelected())
-            System.out.println("English test");
-        else
-            System.out.println("French test");
+        I18n.toggle(lang.getScene().getRoot());
     }
 
     private void showMessage(Alert.AlertType type, String title, String message) {

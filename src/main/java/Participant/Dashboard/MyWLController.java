@@ -1,5 +1,9 @@
 package Participant.Dashboard;
 
+import com.conference.service.RegistrationService;
+import com.conference.service.ServiceException;
+import com.conference.exception.DataAccessException;
+import com.conference.i18n.I18n;
 import Participant.DashboardController;
 import com.conference.dao.ConferenceDao;
 import com.conference.dao.RegistrationDao;
@@ -21,6 +25,7 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.util.List;
 
+/** The my wlcontroller class. */
 public class MyWLController {
     private User currentUser;
     @FXML
@@ -63,52 +68,43 @@ public class MyWLController {
     public void view() {
         Conference selected = conferenceList.getSelectionModel().getSelectedItem();
         if (selected == null) {
-            showMessage(Alert.AlertType.WARNING, "No Selection", "Please select a conference first");
+            showMessage(Alert.AlertType.WARNING, I18n.get("msg.no_selection"), I18n.get("msg.please_select_a_conference_first"));
             return;
         }
         String status = RegistrationDao.findStatus(selected.getConferenceId(), currentUser.getUserId());
 
-        titleLabel.setText("Title: " + selected.getTitle());
-        idLabel.setText("Conference ID: " + selected.getConferenceId());
-        startLabel.setText("Start: " + selected.getStartDateTime());
-        endLabel.setText("End: " + selected.getEndDateTime());
+        titleLabel.setText(I18n.get("msg.title") + " " + selected.getTitle());
+        idLabel.setText(I18n.get("msg.conference_id") + " " + selected.getConferenceId());
+        startLabel.setText(I18n.get("msg.start") + " " + I18n.date(selected.getStartDateTime()));
+        endLabel.setText(I18n.get("msg.end") + " " + I18n.date(selected.getEndDateTime()));
         if(status != null && status.equalsIgnoreCase("WAITLISTED"))
-            pos.setText("Position: " + RegistrationDao.findWLPos(selected.getConferenceId(), currentUser.getUserId()));
+            pos.setText(I18n.get("msg.position") + " " + RegistrationDao.findWLPos(selected.getConferenceId(), currentUser.getUserId()));
         else
-            pos.setText("Position: Unknown");
+            pos.setText(I18n.get("msg.position_unknown"));
     }
 
     @FXML
     public void cancel() {
         Conference selected = conferenceList.getSelectionModel().getSelectedItem();
         if (selected == null) {
-            showMessage(Alert.AlertType.WARNING, "No Selection", "Please select a conference first");
+            showMessage(Alert.AlertType.WARNING, I18n.get("msg.no_selection"), I18n.get("msg.please_select_a_conference_first"));
             return;
         }
         try {
-            int userId = currentUser.getUserId();
-            int conferenceId = selected.getConferenceId();
-            String status = RegistrationDao.findStatus(conferenceId, userId);
-            if (status != null && status.equalsIgnoreCase("WAITLISTED")) {
-                RegistrationDao.updateStatus(userId, conferenceId, RegistrationStatus.CANCELLED, null);
-                RegistrationDao.updateWLPos(conferenceId);
-                showMessage(Alert.AlertType.INFORMATION, "Cancelled", "Your registration has been cancelled");
-            }
-            else
-                showMessage(Alert.AlertType.WARNING, "Cannot Cancel", "You do not have an active registration");
-            loadConferenceList();
+            new RegistrationService().cancel(currentUser.getUserId(), selected.getConferenceId());
+            showMessage(Alert.AlertType.INFORMATION, I18n.get("msg.cancelled"), I18n.get("msg.your_registration_has_been_cancelled"));
+        } catch (ServiceException e) {
+            showMessage(Alert.AlertType.WARNING, I18n.get("msg.cannot_cancel"), I18n.get(e.getMessage()));
+        } catch (DataAccessException e) {
+            showMessage(Alert.AlertType.ERROR, I18n.get("msg.error"), I18n.get("msg.could_not_cancel_registration"));
         }
-        catch (RuntimeException e) {
-            showMessage(Alert.AlertType.ERROR, "Error", "Could not cancel registration: " + e.getMessage());
-        }
+        loadConferenceList();
     }
 
     @FXML
     public void toggleLang() {
-        if (lang.isSelected())
-            System.out.println("English test");
-        else
-            System.out.println("French test");
+        I18n.toggle(lang.getScene().getRoot());
+        if (conferenceList.getSelectionModel().getSelectedItem() != null) view();
     }
 
     @FXML
@@ -121,10 +117,11 @@ public class MyWLController {
             controller.setUser(currentUser);
 
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            stage.setScene(new Scene(root));
-            stage.setTitle("User Dashboard");
+            stage.setScene(new Scene(I18n.apply(root)));
+            stage.setTitle(I18n.get("msg.user_dashboard"));
         } catch (IOException e) {
-            showMessage(Alert.AlertType.ERROR, "Error", "Could not return to User Dashboard");
+            java.util.logging.Logger.getLogger(getClass().getName()).log(java.util.logging.Level.SEVERE, "screen load failed", e);
+            showMessage(Alert.AlertType.ERROR, I18n.get("msg.error"), I18n.get("msg.could_not_return_to_user_dashboard"));
         }
     }
 

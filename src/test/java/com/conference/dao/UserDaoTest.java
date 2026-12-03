@@ -18,6 +18,7 @@ class UserDaoTest {
         userDao = new UserDao();
     }
 
+    // Creating a user adds one to the list.
     @Test
     void testCreateAndFindAll() {
         userDao.create(new User(0, "Kitty Cat", "kitty@test.com", 25, Role.PARTICIPANT), "hash");
@@ -25,6 +26,7 @@ class UserDaoTest {
         assertEquals(6, userDao.findAll().size());
     }
 
+    // Finds an existing user, and returns null for a missing one.
     @Test
     void testFindById() {
         User user = userDao.findById(2);
@@ -33,6 +35,7 @@ class UserDaoTest {
         assertNull(userDao.findById(999));
     }
 
+    // A changed name is saved.
     @Test
     void testUpdate() {
         User user = userDao.findById(2);
@@ -42,6 +45,7 @@ class UserDaoTest {
         assertEquals("Updated Name", userDao.findById(2).getFullName());
     }
 
+    // A deleted user can no longer be found.
     @Test
     void testDelete() {
         userDao.delete(5);
@@ -49,6 +53,7 @@ class UserDaoTest {
         assertNull(userDao.findById(5));
     }
 
+    // The database rejects two users with one email.
     @Test
     void testDuplicateEmailIsRejected() {
         User duplicate = new User(0, "Other", "lebron@example.com", 30, Role.PARTICIPANT);

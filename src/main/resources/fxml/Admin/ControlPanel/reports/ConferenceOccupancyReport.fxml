@@ -9,27 +9,27 @@
     <children>
         <TableView fx:id="conferenceList" prefHeight="358.0" prefWidth="158.0">
             <columns>
-                <TableColumn fx:id="conferenceName" prefWidth="156.66665649414062" text="Conference List" />
+                <TableColumn fx:id="conferenceName" prefWidth="156.66665649414062" text="\%ui.conference_list" />
             </columns>
         </TableView>
-        <Label alignment="CENTER" layoutX="156.0" layoutY="41.0" prefHeight="27.0" prefWidth="538.0" text="Conference Occupancy Report">
+        <Label alignment="CENTER" layoutX="156.0" layoutY="41.0" prefHeight="27.0" prefWidth="538.0" text="\%ui.conference_occupancy_report">
             <font>
                 <Font name="System Bold" size="18.0" />
             </font>
         </Label>
-        <Button layoutX="384.0" layoutY="255.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="82.0" onAction="#view" styleClass="view" text="View" />
-        <Button layoutX="626.0" layoutY="317.0" mnemonicParsing="false" onAction="#goBack" styleClass="logout" text="Return" />
-        <ToggleButton fx:id="lang" onAction="#toggleLang" layoutX="610.0" layoutY="14.0" mnemonicParsing="false" styleClass="language" text="Language" />
-        <Label layoutX="558.0" layoutY="19.0" text="Admin" />
-        <Label alignment="CENTER" layoutX="155.0" layoutY="75.0" prefHeight="17.0" prefWidth="538.0" text="Select a conference to view" />
+        <Button layoutX="384.0" layoutY="255.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="82.0" onAction="#view" styleClass="view" text="\%ui.view" />
+        <Button layoutX="626.0" layoutY="317.0" mnemonicParsing="false" onAction="#goBack" styleClass="logout" text="\%ui.return" />
+        <ToggleButton fx:id="lang" onAction="#toggleLang" layoutX="610.0" layoutY="14.0" mnemonicParsing="false" styleClass="language" text="\%ui.language" />
+        <Label layoutX="558.0" layoutY="19.0" text="\%ui.admin" />
+        <Label alignment="CENTER" layoutX="155.0" layoutY="75.0" prefHeight="17.0" prefWidth="538.0" text="\%ui.select_a_conference_to_view" />
       <VBox layoutX="219.0" layoutY="134.0" prefHeight="91.0" prefWidth="435.0">
          <children>
-              <Label fx:id="occupiedLabel" prefHeight="17.0" prefWidth="439.0" text="Number of Occupied Seats:">
+              <Label fx:id="occupiedLabel" prefHeight="17.0" prefWidth="439.0" text="\%ui.number_of_occupied_seats">
                <VBox.margin>
                   <Insets bottom="15.0" />
                </VBox.margin>
             </Label>
-              <Label fx:id="percentageLabel" prefHeight="17.0" prefWidth="438.0" text="Percentage Of Occupied Seats:" />
+              <Label fx:id="percentageLabel" prefHeight="17.0" prefWidth="438.0" text="\%ui.percentage_of_occupied_seats" />
          </children>
       </VBox>
     </children>

@@ -1,4 +1,5 @@
 
+import com.conference.i18n.I18n;
 import Participant.DashboardController;
 import com.conference.model.Role;
 import com.conference.model.User;
@@ -15,6 +16,7 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
+/** The log in controller class. */
 public class LogInController {
 
     private final Validate validate = new Validate();
@@ -32,8 +34,8 @@ public class LogInController {
         String password = passwd.getText();
 
         if (emailAddress.isEmpty() || password.isEmpty()) {
-            showMessage(Alert.AlertType.WARNING, "Input Required",
-                    "Please enter your email and password.");
+            showMessage(Alert.AlertType.WARNING, I18n.get("msg.input_required"),
+                    I18n.get("msg.please_enter_your_email_and_password"));
             return;
         }
 
@@ -41,14 +43,15 @@ public class LogInController {
         try {
             user = validate.login(emailAddress, password);
         } catch (RuntimeException e) {
-            showMessage(Alert.AlertType.ERROR, "Error", "Could not log in: " + e.getMessage());
+            showMessage(Alert.AlertType.ERROR, I18n.get("msg.error"), I18n.get("msg.could_not_log_in"));
             return;
         }
 
         if (user == null) {
-            showMessage(Alert.AlertType.ERROR, "Login Failed", "Invalid email or password.");
+            showMessage(Alert.AlertType.ERROR, I18n.get("msg.login_failed"), I18n.get("msg.invalid_email_or_password"));
             return;
         }
+        com.conference.service.Session.setUser(user);
         String path = DashboardFactory.getPath(user.getRole());
         String title = DashboardFactory.getDashboardTitle(user.getRole());
 
@@ -57,7 +60,7 @@ public class LogInController {
 
     @FXML
     private void signUp(ActionEvent event){
-        openScreen(event, "/fxml/signUp.fxml", "Sign up", null);
+        openScreen(event, "/fxml/signUp.fxml", I18n.get("msg.sign_up_2"), null);
     }
 
     private void openScreen(ActionEvent event, String fxmlPath, String title, User user) {
@@ -71,10 +74,11 @@ public class LogInController {
             }
 
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            stage.setScene(new Scene(root));
+            stage.setScene(new Scene(I18n.apply(root)));
             stage.setTitle(title);
         } catch (IOException e) {
-            showMessage(Alert.AlertType.ERROR, "Error", "Could not open the screen.");
+            java.util.logging.Logger.getLogger(getClass().getName()).log(java.util.logging.Level.SEVERE, "screen load failed", e);
+            showMessage(Alert.AlertType.ERROR, I18n.get("msg.error"), I18n.get("msg.could_not_open_the_screen"));
         }
     }
 
@@ -88,9 +92,6 @@ public class LogInController {
 
     @FXML
     public void toggleLang() {
-        if (lang.isSelected())
-            System.out.println("English test");
-        else
-            System.out.println("French test");
+        I18n.toggle(lang.getScene().getRoot());
     }
 }

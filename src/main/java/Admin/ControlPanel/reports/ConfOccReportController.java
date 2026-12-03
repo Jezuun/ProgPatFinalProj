@@ -1,5 +1,6 @@
 package Admin.ControlPanel.reports;
 
+import com.conference.i18n.I18n;
 import com.conference.dao.ConferenceDao;
 import com.conference.dao.RegistrationDao;
 import com.conference.model.Conference;
@@ -25,6 +26,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+/** The conf occ report controller class. */
 public class ConfOccReportController {
     @FXML
     private TableView<Conference> conferenceList;
@@ -65,7 +67,7 @@ public class ConfOccReportController {
                     .toList();
             list.addAll(conferences);
         } catch (RuntimeException e) {
-            showMessage(Alert.AlertType.ERROR, "Error", "Could not load conferences: " + e.getMessage());
+            showMessage(Alert.AlertType.ERROR, I18n.get("msg.error"), I18n.get("msg.could_not_load_conferences"));
         }
     }
 
@@ -73,7 +75,7 @@ public class ConfOccReportController {
     private void view() {
         Conference selected = conferenceList.getSelectionModel().getSelectedItem();
         if (selected == null) {
-            showMessage(Alert.AlertType.WARNING, "No Selection", "Please select a conference first");
+            showMessage(Alert.AlertType.WARNING, I18n.get("msg.no_selection"), I18n.get("msg.please_select_a_conference_first"));
             return;
         }
 
@@ -84,16 +86,14 @@ public class ConfOccReportController {
         NumberFormat percent = NumberFormat.getPercentInstance(Locale.getDefault());
         percent.setMaximumFractionDigits(1);
 
-        occupiedLabel.setText("Number of Occupied Seats: " + occupied + " / " + capacity);
-        percentageLabel.setText("Percentage Of Occupied Seats: " + percent.format(ratio));
+        occupiedLabel.setText(I18n.get("msg.number_of_occupied_seats") + " " + occupied + " / " + capacity);
+        percentageLabel.setText(I18n.get("msg.percentage_of_occupied_seats") + " " + percent.format(ratio));
     }
 
     @FXML
     private void toggleLang() {
-        if (lang.isSelected())
-            System.out.println("English test");
-        else
-            System.out.println("French test");
+        I18n.toggle(lang.getScene().getRoot());
+        if (conferenceList.getSelectionModel().getSelectedItem() != null) view();
     }
 
     @FXML
@@ -102,10 +102,11 @@ public class ConfOccReportController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/Admin/ControlPanel/AdministrativeReports.fxml"));
             Parent root = loader.load();
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            stage.setScene(new Scene(root));
-            stage.setTitle("Admin Reports");
+            stage.setScene(new Scene(I18n.apply(root)));
+            stage.setTitle(I18n.get("msg.admin_reports"));
         } catch (IOException e) {
-            showMessage(Alert.AlertType.ERROR, "Error", "Could not return to the Admin Reports");
+            java.util.logging.Logger.getLogger(getClass().getName()).log(java.util.logging.Level.SEVERE, "screen load failed", e);
+            showMessage(Alert.AlertType.ERROR, I18n.get("msg.error"), I18n.get("msg.could_not_return_to_the_admin_reports"));
         }
     }
 

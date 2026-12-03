@@ -1,0 +1,30 @@
+package com.conference.service;
+
+import com.conference.dao.ConferenceDao;
+import com.conference.dao.RegistrationDao;
+import com.conference.model.Conference;
+import com.conference.model.User;
+
+/** Administrator-only conference operations. */
+public class ConferenceService {
+    private final ConferenceDao dao = new ConferenceDao();
+
+    public void create(User actor, Conference conference) {
+        Session.requireAdmin(actor);
+        dao.create(conference);
+    }
+
+    public void update(User actor, Conference conference) {
+        Session.requireAdmin(actor);
+        if (conference.getCapacity() < RegistrationDao.findRegistCountById(conference.getConferenceId())) {
+            throw new ServiceException("error.capacityTooLow");
+        }
+        dao.update(conference);
+        new RegistrationService().promote(conference.getConferenceId());
+    }
+
+    public void delete(User actor, int conferenceId) {
+        Session.requireAdmin(actor);
+        dao.delete(conferenceId);
+    }
+}

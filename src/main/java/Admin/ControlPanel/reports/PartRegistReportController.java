@@ -1,5 +1,6 @@
 package Admin.ControlPanel.reports;
 
+import com.conference.i18n.I18n;
 import com.conference.dao.ConferenceDao;
 import com.conference.dao.RegistrationDao;
 import com.conference.dao.UserDao;
@@ -27,6 +28,7 @@ import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
+/** The part regist report controller class. */
 public class PartRegistReportController {
     @FXML
     private TableView<User> participantList;
@@ -55,7 +57,7 @@ public class PartRegistReportController {
         conferenceColumn.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().conference()));
         statusColumn.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().status()));
         registrationTable.setItems(rows);
-        registrationTable.setPlaceholder(new Label("No registrations"));
+        registrationTable.setPlaceholder(new Label(I18n.get("msg.no_registrations")));
 
         loadParticipants();
     }
@@ -69,7 +71,7 @@ public class PartRegistReportController {
                     .toList();
             participants.addAll(users);
         } catch (RuntimeException e) {
-            showMessage(Alert.AlertType.ERROR, "Error", "Could not load participants: " + e.getMessage());
+            showMessage(Alert.AlertType.ERROR, I18n.get("msg.error"), I18n.get("msg.could_not_load_participants"));
         }
     }
 
@@ -77,7 +79,7 @@ public class PartRegistReportController {
     private void view() {
         User selected = participantList.getSelectionModel().getSelectedItem();
         if (selected == null) {
-            showMessage(Alert.AlertType.WARNING, "No Selection", "Please select a participant first");
+            showMessage(Alert.AlertType.WARNING, I18n.get("msg.no_selection"), I18n.get("msg.please_select_a_participant_first"));
             return;
         }
         loadRegistrations(selected);
@@ -104,24 +106,21 @@ public class PartRegistReportController {
                     .toList();
             rows.addAll(result);
         } catch (RuntimeException e) {
-            showMessage(Alert.AlertType.ERROR, "Error", "Could not load registrations: " + e.getMessage());
+            showMessage(Alert.AlertType.ERROR, I18n.get("msg.error"), I18n.get("msg.could_not_load_registrations"));
         }
     }
 
     private String statusText(Registration r) {
         if (r.getStatus() == RegistrationStatus.WAITLISTED && r.getWaitlistPosition() != null)
-            return "Waitlisted (#" + r.getWaitlistPosition() + ")";
+            return I18n.get("msg.waitlisted") + r.getWaitlistPosition() + ")";
         if (r.getStatus() == RegistrationStatus.WAITLISTED)
-            return "Waitlisted";
-        return "Confirmed";
+            return I18n.get("msg.waitlisted_2");
+        return I18n.get("msg.confirmed");
     }
 
     @FXML
     private void toggleLang() {
-        if (lang.isSelected())
-            System.out.println("English test");
-        else
-            System.out.println("French test");
+        I18n.toggle(lang.getScene().getRoot());
     }
 
     @FXML
@@ -130,10 +129,11 @@ public class PartRegistReportController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/Admin/ControlPanel/AdministrativeReports.fxml"));
             Parent root = loader.load();
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            stage.setScene(new Scene(root));
-            stage.setTitle("Admin Reports");
+            stage.setScene(new Scene(I18n.apply(root)));
+            stage.setTitle(I18n.get("msg.admin_reports"));
         } catch (IOException e) {
-            showMessage(Alert.AlertType.ERROR, "Error", "Could not return to the Admin Reports");
+            java.util.logging.Logger.getLogger(getClass().getName()).log(java.util.logging.Level.SEVERE, "screen load failed", e);
+            showMessage(Alert.AlertType.ERROR, I18n.get("msg.error"), I18n.get("msg.could_not_return_to_the_admin_reports"));
         }
     }
 

@@ -19,6 +19,7 @@ class DatabaseTest {
         TestDb.create();
     }
 
+    // Foreign keys are enabled on new connections.
     @Test
     void foreignKeysAreOnForEveryConnection() throws SQLException {
         try (Connection conn = Database.getConnection();
@@ -29,6 +30,7 @@ class DatabaseTest {
         }
     }
 
+    // The sample data has the expected row counts.
     @Test
     void seedDataIsLoaded() throws SQLException {
         assertEquals(5, count("users"));
@@ -37,6 +39,7 @@ class DatabaseTest {
         assertEquals(4, count("registrations"));
     }
 
+    // A registration cannot point to a user that does not exist.
     @Test
     void registrationWithUnknownUserIsRejected() {
         assertThrows(SQLException.class, () -> {

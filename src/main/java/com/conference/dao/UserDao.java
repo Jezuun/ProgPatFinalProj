@@ -14,26 +14,29 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+/** The user dao class. */
 public class UserDao {
     private static final Logger LOGGER = Logger.getLogger(UserDao.class.getName());
 
     public void create(User user, String passwordHash) {
         String userSql = "INSERT INTO users (full_name, email, age, role) VALUES (?, ?, ?, ?)";
-        String credSql = "INSERT INTO user_credentials (user_id, password_hash) VALUES ((SELECT MAX(user_id) FROM users), ?)";
+        String credSql = "INSERT INTO user_credentials (user_id, password_hash) VALUES (last_insert_rowid(), ?)";
         try (Connection conn = Database.getConnection()) {
-            try (PreparedStatement stmt1 = conn.prepareStatement(userSql)) {
+            conn.setAutoCommit(false); // closing without commit discards both inserts
+            try (PreparedStatement stmt1 = conn.prepareStatement(userSql);
+                 PreparedStatement stmt2 = conn.prepareStatement(credSql)) {
                 stmt1.setString(1, user.getFullName());
                 stmt1.setString(2, user.getEmail());
                 stmt1.setInt(3, user.getAge());
                 stmt1.setString(4, user.getRole().name());
                 stmt1.executeUpdate();
-            }
-
-            try (PreparedStatement stmt2 = conn.prepareStatement(credSql)) {
                 stmt2.setString(1, passwordHash);
                 stmt2.executeUpdate();
+                conn.commit();
+            } catch (SQLException e) {
+                conn.rollback();
+                throw e;
             }
-
         } catch (SQLException e) {
             LOGGER.log(Level.SEVERE, "couldnt create user", e);
             throw new DataAccessException("unsuccessful to create user", e);

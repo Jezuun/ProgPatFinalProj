@@ -1,3 +1,7 @@
+import com.conference.service.UserService;
+import com.conference.service.ServiceException;
+import com.conference.exception.DataAccessException;
+import com.conference.i18n.I18n;
 import com.conference.dao.UserDao;
 import com.conference.model.Role;
 import com.conference.model.User;
@@ -17,6 +21,7 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
+/** The sign up controller class. */
 public class SignUpController {
     @FXML
     private TextField fullName;
@@ -36,37 +41,17 @@ public class SignUpController {
 
     @FXML
     private void createUser(ActionEvent event) {
-        String name = fullName.getText().trim();
-        String emailAddress = email.getText().trim();
-        int userAge = age.getValue();
-        String password = passwd.getText();
-
-        if (name.isEmpty() || emailAddress.isEmpty() || password.isEmpty()) {
-            showMessage(Alert.AlertType.WARNING, "Sign Up", "Please fill in all fields.");
-            return;
-        }
-        if (!emailAddress.matches("^[A-Za-z0-9._]+@[A-Za-z0-9.]+\\.[A-Za-z]{2,}$")) {
-            showMessage(Alert.AlertType.WARNING, "Sign Up", "Please enter a valid email address.");
-            return;
-        }
-        if (password.length() < 6) {
-            showMessage(Alert.AlertType.WARNING, "Sign Up", "Password must be at least 6 characters.");
-            return;
-        }
-
         try {
-            if (userDao.findByEmail(emailAddress) != null) {
-                showMessage(Alert.AlertType.WARNING, "Sign Up", "That email is already registered.");
-                return;
-            }
-            User user = new User(0, name, emailAddress, userAge, Role.PARTICIPANT);
-            userDao.create(user, Validate.hash(password));
-        } catch (RuntimeException e) {
-            showMessage(Alert.AlertType.ERROR, "Error", "Could not create the account: " + e.getMessage());
+            new UserService().signUp(fullName.getText().trim(), email.getText().trim(),
+                    age.getValue(), passwd.getText());
+        } catch (ServiceException e) {
+            showMessage(Alert.AlertType.WARNING, I18n.get("msg.sign_up"), I18n.get(e.getMessage()));
+            return;
+        } catch (DataAccessException e) {
+            showMessage(Alert.AlertType.ERROR, I18n.get("msg.error"), I18n.get("msg.could_not_create_the_account"));
             return;
         }
-
-        showMessage(Alert.AlertType.INFORMATION, "Sign Up", "Account created you may now log in");
+        showMessage(Alert.AlertType.INFORMATION, I18n.get("msg.sign_up"), I18n.get("msg.account_created_you_may_now_log_in"));
         openLogin(event);
     }
 
@@ -74,10 +59,11 @@ public class SignUpController {
         try {
             Parent root = FXMLLoader.load(getClass().getResource("/fxml/Login.fxml"));
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            stage.setScene(new Scene(root));
-            stage.setTitle("Login");
+            stage.setScene(new Scene(I18n.apply(root)));
+            stage.setTitle(I18n.get("msg.login"));
         } catch (IOException e) {
-            showMessage(Alert.AlertType.ERROR, "Error", "Could not open the login screen.");
+            java.util.logging.Logger.getLogger(getClass().getName()).log(java.util.logging.Level.SEVERE, "screen load failed", e);
+            showMessage(Alert.AlertType.ERROR, I18n.get("msg.error"), I18n.get("msg.could_not_open_the_login_screen"));
         }
     }
 

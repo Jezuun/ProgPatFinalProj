@@ -1,5 +1,6 @@
 package com.conference.model;
 
+/** The registration class. */
 public class Registration {
     private int registrationId;
     private int userId;

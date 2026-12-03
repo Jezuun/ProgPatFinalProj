@@ -1,3 +1,4 @@
+import com.conference.i18n.I18n;
 import com.conference.db.Database;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -10,14 +11,15 @@ import java.sql.ResultSet;
 import java.sql.Statement;
 import java.util.Scanner;
 
+/** The app class. */
 public class App extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
         setUpDatabase();
         FXMLLoader loader = new FXMLLoader(App.class.getResource("/fxml/Login.fxml"));
-        Scene scene = new Scene(loader.load());
-        stage.setTitle("Conference Management System");
+        Scene scene = new Scene(I18n.apply(loader.load()));
+        stage.setTitle(I18n.get("msg.conference_management_system"));
         stage.setScene(scene);
         stage.show();
     }
