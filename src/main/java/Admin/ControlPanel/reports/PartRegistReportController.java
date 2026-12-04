@@ -43,7 +43,7 @@ public class PartRegistReportController {
     @FXML
     private ToggleButton lang;
 
-    /** One line of the right-hand table: a conference title and the participant's status in it. */
+    // One line of the right-hand table: a conference title and the participant's status in it.
     public record Row(String conference, String status) {}
 
     private final ObservableList<User> participants = FXCollections.observableArrayList();
