@@ -27,6 +27,8 @@ import java.util.List;
 
 /**
  * This is the My Registrations controller
+ *
+ * @author Bruce
  */
 public class MyRegistsController {
     private User currentUser;

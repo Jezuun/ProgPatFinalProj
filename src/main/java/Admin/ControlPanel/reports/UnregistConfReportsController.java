@@ -26,6 +26,8 @@ import java.util.stream.Collectors;
 
 /**
  * This is the Unregistered Conference Report controller
+ *
+ * @author Jesse
  */
 public class UnregistConfReportsController {
     @FXML

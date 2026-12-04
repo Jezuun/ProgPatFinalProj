@@ -21,6 +21,8 @@ import java.util.List;
 
 /**
  * This is the Conference Overview Report controller
+ *
+ * @author Daksh
  */
 public class ConfOverviewController {
     @FXML

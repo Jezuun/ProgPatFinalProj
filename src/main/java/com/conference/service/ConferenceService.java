@@ -5,7 +5,12 @@ import com.conference.dao.RegistrationDao;
 import com.conference.model.Conference;
 import com.conference.model.User;
 
-//Administrator only conference operations
+
+/**
+ * Administrator only conference operations
+ *
+ * @author Jesse
+ */
 public class ConferenceService {
     private final ConferenceDao dao = new ConferenceDao();
 

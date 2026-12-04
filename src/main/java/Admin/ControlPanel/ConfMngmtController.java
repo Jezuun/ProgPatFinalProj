@@ -27,6 +27,8 @@ import java.util.List;
 
 /**
  * This is the Conference Management controller
+ *
+ * @author Daksh
  */
 public class ConfMngmtController {
 

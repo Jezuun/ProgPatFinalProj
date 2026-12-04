@@ -27,6 +27,8 @@ import java.util.Map;
 import java.util.stream.Collectors;
 /**
  * This is the Conference Occupancy Report controller
+ *
+ * @author Jesse
  */
 public class ConfOccReportController {
     @FXML

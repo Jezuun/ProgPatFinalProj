@@ -16,7 +16,12 @@ import java.util.ResourceBundle;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
-// Switches screen text between English and French without reloading the screen
+
+/**
+ * Switches screen text between English and French without reloading the screen
+ *
+ * @author Jesse
+ */
 public final class I18n {
     private static Locale locale = Locale.CANADA;
 

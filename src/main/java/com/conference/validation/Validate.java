@@ -7,7 +7,11 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 
-
+/**
+ * This is the Validation class
+ *
+ * @author Daksh
+ */
 public class Validate {
     private final UserDao userDao = new UserDao();
 

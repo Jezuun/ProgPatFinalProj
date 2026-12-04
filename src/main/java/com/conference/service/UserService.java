@@ -5,7 +5,11 @@ import com.conference.model.Role;
 import com.conference.model.User;
 import com.conference.validation.Validate;
 
-//account rules for sign up
+/**
+ * account rules for sign up
+ *
+ * @author Jesse
+ */
 public class UserService {
     private static final String EMAIL = "^[A-Za-z0-9._]+@[A-Za-z0-9.]+\\.[A-Za-z]{2,}$";
     private final UserDao dao = new UserDao();

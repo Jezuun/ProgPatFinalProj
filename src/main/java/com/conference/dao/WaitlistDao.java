@@ -10,7 +10,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Queue;
 
-// SQL used inside registration transactions the caller owns the connection
+/**
+ * This is the Wait List DAO class
+ * SQL used inside registration transactions the caller owns the connection
+ *
+ * @author Jesse
+ */
 public class WaitlistDao {
 
     public Conference findConference(Connection conn, int id) throws SQLException {

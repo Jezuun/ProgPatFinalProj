@@ -27,6 +27,8 @@ import java.util.List;
 
 /**
  * This is the Waiting List Report controller
+ *
+ * @author Bruce
  */
 public class WLReportController {
     @FXML

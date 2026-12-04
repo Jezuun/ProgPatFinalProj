@@ -12,7 +12,11 @@ import java.util.Queue;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-//Registration cancellation and waiting-list rules. Each operation is one transaction
+/**
+ * Registration cancellation and waiting-list rules. Each operation is one transaction
+ *
+ * @author Jesse
+ */
 public class RegistrationService {
     private static final Logger LOGGER = Logger.getLogger(RegistrationService.class.getName());
     private final WaitlistDao dao = new WaitlistDao();

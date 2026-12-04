@@ -27,6 +27,8 @@ import java.util.List;
 
 /**
  * This is the My Waiting List controller
+ *
+ * @author Bruce
  */
 public class MyWLController {
     private User currentUser;

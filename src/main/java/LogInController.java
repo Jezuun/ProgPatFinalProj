@@ -18,6 +18,8 @@ import java.io.IOException;
 
 /**
  * This is the LogIn controller
+ *
+ * @author Daksh
  */
 public class LogInController {
 

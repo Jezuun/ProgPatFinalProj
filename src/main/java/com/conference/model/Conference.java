@@ -1,6 +1,10 @@
 package com.conference.model;
 
-
+/**
+ * This is the Conference model class
+ *
+ * @author Daksh
+ */
 public class Conference {
     private int conferenceId;
     private String title;

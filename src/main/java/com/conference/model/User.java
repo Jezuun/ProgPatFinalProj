@@ -1,6 +1,10 @@
 package com.conference.model;
 
-
+/**
+ * This is the User model class
+ *
+ * @author Daksh
+ */
 public class User {
     private int userId;
     private String fullName;

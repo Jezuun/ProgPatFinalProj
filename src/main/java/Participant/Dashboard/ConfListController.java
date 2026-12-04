@@ -29,6 +29,8 @@ import java.util.List;
 
 /**
  * This is the Conference List controller
+ *
+ * @author Bruce
  */
 public class ConfListController {
     private User currentUser;

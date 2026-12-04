@@ -13,6 +13,8 @@ import java.util.Scanner;
 
 /**
  * This is the App
+ *
+ * @author Bruce
  */
 public class App extends Application {
 

@@ -3,7 +3,11 @@ package com.conference.service;
 import com.conference.model.Role;
 import com.conference.model.User;
 
-// signed in user
+/**
+ * signed in user
+ *
+ * @author Jesse
+ */
 public final class Session {
     private static User user;
 

@@ -23,6 +23,8 @@ import java.io.IOException;
 
 /**
  * This is the SignUp controller
+ *
+ * @author Daksh
  */
 public class SignUpController {
     @FXML

@@ -21,6 +21,8 @@ import java.io.IOException;
 
 /**
  * This is the My Profile controller
+ *
+ * @author Bruce
  */
 public class MyProfileController {
     private User currentUser;

@@ -1,0 +1,14 @@
+unnamed package
+Admin
+Admin.ControlPanel
+Admin.ControlPanel.reports
+com.conference.dao
+com.conference.db
+com.conference.exception
+com.conference.i18n
+com.conference.model
+com.conference.service
+com.conference.validation
+com.DesignPatterns
+Participant
+Participant.Dashboard

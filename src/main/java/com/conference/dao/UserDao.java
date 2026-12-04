@@ -14,7 +14,11 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-
+/**
+ * This is the User DAO class
+ *
+ * @author Daksh & Bruce
+ */
 public class UserDao {
     private static final Logger LOGGER = Logger.getLogger(UserDao.class.getName());
 

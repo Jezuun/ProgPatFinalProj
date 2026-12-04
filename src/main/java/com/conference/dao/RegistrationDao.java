@@ -17,7 +17,11 @@ import java.util.Queue;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-
+/**
+ * This is the Registration DAO class
+ *
+ * @author Daksh & Bruce
+ */
 public class RegistrationDao {
     private static final Logger LOGGER = Logger.getLogger(RegistrationDao.class.getName());
 

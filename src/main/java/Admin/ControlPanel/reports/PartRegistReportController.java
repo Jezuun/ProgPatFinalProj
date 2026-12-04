@@ -30,6 +30,8 @@ import java.util.stream.Collectors;
 
 /**
  * This is the Participant Registrations Report controller
+ *
+ * @author Jesse
  */
 public class PartRegistReportController {
     @FXML

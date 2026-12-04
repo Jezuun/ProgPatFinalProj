@@ -21,6 +21,8 @@ import java.io.IOException;
 
 /**
  * This is the Create Conference controller
+ *
+ * @author Daksh
  */
 public class CreateConfController {
     @FXML
