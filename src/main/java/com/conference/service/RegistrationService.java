@@ -34,7 +34,7 @@ public class RegistrationService {
             if (current != null && !current.equals(RegistrationStatus.CANCELLED.name())) {
                 throw new ServiceException("error.alreadyRegistered");
             }
-            if (!new NoConflictPolicy().isEligible(target, dao.findConfirmed(conn, userId))) {
+            if (!policy.isEligible(target, dao.findConfirmed(conn, userId))) {
                 throw new ServiceException("error.conflict");
             }
             if (dao.countConfirmed(conn, conferenceId) < target.getCapacity()) {
