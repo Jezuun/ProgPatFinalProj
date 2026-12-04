@@ -18,7 +18,7 @@
         </Label>
         <Label alignment="CENTER" layoutX="123.0" layoutY="79.0" prefHeight="17.0" prefWidth="477.0" text="\%ui.select_a_conference_to_view" />
         <Label layoutX="489.0" layoutY="14.0" text="\%ui.admin" />
-        <ToggleButton layoutX="535.0" layoutY="10.0" mnemonicParsing="false" styleClass="language" stylesheets="@../../../../buttons.css" text="\%ui.language" />
+        <ToggleButton fx:id="lang" layoutX="535.0" layoutY="10.0" mnemonicParsing="false" styleClass="language" stylesheets="@../../../../buttons.css" text="\%ui.language" />
         <TableView fx:id="userList" layoutX="193.0" layoutY="152.0" prefHeight="200.0" prefWidth="357.0">
             <columns>
                 <TableColumn fx:id="userName" prefWidth="356.0" text="\%ui.confirmed_participants" />

@@ -13,7 +13,7 @@
         <font>
             <Font name="System Bold" size="18.0" />
         </font></Label>
-    <ToggleButton layoutX="495.0" layoutY="14.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="90.0" styleClass="language" text="\%ui.language" />
+    <ToggleButton fx:id="lang" layoutX="495.0" layoutY="14.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="90.0" styleClass="language" text="\%ui.language" />
     <Label alignment="CENTER" layoutY="66.0" prefHeight="17.0" prefWidth="600.0" text="\%ui.select_a_report_to_view" />
    <VBox layoutX="199.0" layoutY="100.0" prefHeight="200.0" prefWidth="203.0">
       <children>
