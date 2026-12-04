@@ -30,7 +30,7 @@ class ConferenceDaoTest {
     void testFindById() {
         Conference conf = conferenceDao.findById(1);
 
-        assertEquals("Food", conf.getTitle());
+        assertEquals("Food Interactions", conf.getTitle());
         assertNull(conferenceDao.findById(999));
     }
 
