@@ -16,7 +16,7 @@ import java.util.ResourceBundle;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
-// Switches screen text between English and French without reloading the screen.
+// Switches screen text between English and French without reloading the screen
 public final class I18n {
     private static Locale locale = Locale.CANADA;
 
@@ -26,7 +26,7 @@ public final class I18n {
         return ResourceBundle.getBundle("i18n.messages", locale).getString(key);
     }
 
-    // Formats a stored ISO date-time for the current language.
+    // Formats a stored ISO date-time for the current language
     public static String date(String iso) {
         return LocalDateTime.parse(iso)
                 .format(DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT).withLocale(locale));

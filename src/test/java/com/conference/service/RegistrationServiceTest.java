@@ -20,27 +20,27 @@ class RegistrationServiceTest {
         TestDb.create();
     }
 
-    // Joining a full conference puts you next on the waiting list.
+    // Joining a full conference puts you next on the waiting list
     @Test
     void fullConferenceWaitlists() {
         assertEquals(RegistrationStatus.WAITLISTED, service.register(5, 2));
         assertEquals(2, RegistrationDao.findWLPos(2, 5));
     }
 
-    // Cannot register for a conference that overlaps a confirmed one.
+    // Cannot register for a conference that overlaps a confirmed one
     @Test
     void overlappingConferenceIsRefused() {
         assertThrows(ServiceException.class, () -> service.register(2, 3));
     }
 
-    // Cancelling a confirmed seat promotes the first person waiting.
+    // Cancelling a confirmed seat promotes the first person waiting
     @Test
     void cancellationPromotesFirstInLine() {
         service.cancel(2, 2);
         assertEquals("CONFIRMED", RegistrationDao.findStatus(2, 4));
     }
 
-    // A waiting person with a time conflict is skipped but stays listed.
+    // A waiting person with a time conflict is skipped but stays listed
     @Test
     void ineligibleCandidateIsSkipped() {
         service.register(5, 2);
@@ -50,7 +50,7 @@ class RegistrationServiceTest {
         assertEquals(1, RegistrationDao.findWLPos(2, 4));
     }
 
-    // Adding a seat promotes someone from the waiting list.
+    // Adding a seat promotes someone from the waiting list
     @Test
     void raisingCapacityPromotes() {
         User admin = new User(1, "A", "admin@conference.com", 35, Role.ADMINISTRATOR);
@@ -60,7 +60,7 @@ class RegistrationServiceTest {
         assertEquals("CONFIRMED", RegistrationDao.findStatus(2, 4));
     }
 
-    // Capacity cannot drop below the confirmed count, and stays unchanged.
+    // Capacity cannot drop below the confirmed count, and stays unchanged
     @Test
     void capacityBelowConfirmedIsRefused() {
         User admin = new User(1, "A", "admin@conference.com", 35, Role.ADMINISTRATOR);
@@ -70,7 +70,7 @@ class RegistrationServiceTest {
         assertEquals(2, new ConferenceDao().findById(2).getCapacity());
     }
 
-    // Leaving the waiting list moves the people behind up.
+    // Leaving the waiting list moves the people behind up
     @Test
     void cancellingWaitlistEntryMovesOthersUp() {
         service.register(5, 2);
@@ -78,14 +78,14 @@ class RegistrationServiceTest {
         assertEquals(1, RegistrationDao.findWLPos(2, 5));
     }
 
-    // A cancelled registration can be made again.
+    // A cancelled registration can be made again
     @Test
     void canRegisterAgainAfterCancelling() {
         service.cancel(2, 1);
         assertEquals(RegistrationStatus.CONFIRMED, service.register(2, 1));
     }
 
-    // The service refuses a second registration for the same conference.
+    // The service refuses a second registration for the same conference
     @Test
     void registeringTwiceIsRefused() {
         assertThrows(ServiceException.class, () -> service.register(2, 1));

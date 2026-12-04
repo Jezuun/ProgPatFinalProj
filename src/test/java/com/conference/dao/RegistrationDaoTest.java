@@ -21,7 +21,7 @@ class RegistrationDaoTest {
         registrationDao = new RegistrationDao();
     }
 
-    // Creating a registration adds one to the list.
+    // Creating a registration adds one to the list
     @Test
     void testCreateAndFindAll() {
         registrationDao.create(new Registration(0, 5, 1, RegistrationStatus.CONFIRMED, null, "2026-11-06T10:00:00"));
@@ -29,7 +29,7 @@ class RegistrationDaoTest {
         assertEquals(5, registrationDao.findAll().size());
     }
 
-    // Reads status and waiting position, and returns null if missing.
+    // Reads status and waiting position, and returns null if missing
     @Test
     void testFindById() {
         Registration reg = registrationDao.findById(4);
@@ -39,7 +39,7 @@ class RegistrationDaoTest {
         assertNull(registrationDao.findById(999));
     }
 
-    // Confirming a registration saves the status and clears the position.
+    // Confirming a registration saves the status and clears the position
     @Test
     void testUpdateStatus() {
         RegistrationDao.updateStatus(2, 1, RegistrationStatus.CONFIRMED, null);
@@ -50,7 +50,7 @@ class RegistrationDaoTest {
         assertNull(reg.getWaitlistPosition());
     }
 
-    // A deleted registration can no longer be found.
+    // A deleted registration can no longer be found
     @Test
     void testDelete() {
         registrationDao.delete(4);
@@ -58,7 +58,7 @@ class RegistrationDaoTest {
         assertNull(registrationDao.findById(4));
     }
 
-    // The database rejects a second registration for the same pair.
+    // The database rejects a second registration for the same pair
     @Test
     void testDuplicateRegistrationIsRejected() {
         Registration duplicate = new Registration(0, 2, 1, RegistrationStatus.CONFIRMED, null, "2026-11-06T10:00:00");

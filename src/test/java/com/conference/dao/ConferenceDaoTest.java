@@ -17,7 +17,7 @@ class ConferenceDaoTest {
         conferenceDao = new ConferenceDao();
     }
 
-    // Creating a conference adds one to the list.
+    // Creating a conference adds one to the list
     @Test
     void testCreateAndFindAll() {
         conferenceDao.create(new Conference(0, "JavaFX Summit", 100, "2027-01-01T09:00:00", "2027-01-01T17:00:00", "Room A"));
@@ -25,7 +25,7 @@ class ConferenceDaoTest {
         assertEquals(4, conferenceDao.findAll().size());
     }
 
-    // Finds an existing conference, and returns null for a missing one.
+    // Finds an existing conference and returns null for a missing one
     @Test
     void testFindById() {
         Conference conf = conferenceDao.findById(1);
@@ -34,7 +34,7 @@ class ConferenceDaoTest {
         assertNull(conferenceDao.findById(999));
     }
 
-    // A changed capacity is saved.
+    // A changed capacity is saved
     @Test
     void testUpdate() {
         Conference conf = conferenceDao.findById(1);
@@ -44,7 +44,7 @@ class ConferenceDaoTest {
         assertEquals(200, conferenceDao.findById(1).getCapacity());
     }
 
-    // A deleted conference can no longer be found.
+    // A deleted conference can no longer be found
     @Test
     void testDelete() {
         conferenceDao.delete(3);
@@ -52,7 +52,7 @@ class ConferenceDaoTest {
         assertNull(conferenceDao.findById(3));
     }
 
-    // The database rejects zero capacity and an end before the start.
+    // The database rejects zero capacity and an end before the start
     @Test
     void testInvalidCapacityAndDatesAreRejected() {
         Conference zeroCapacity = new Conference(0, "A", 0, "2027-01-01T09:00:00", "2027-01-01T10:00:00", null);

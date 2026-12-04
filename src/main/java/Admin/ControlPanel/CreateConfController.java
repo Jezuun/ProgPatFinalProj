@@ -19,7 +19,7 @@ import javafx.stage.Stage;
 import java.io.IOException;
 
 
-// The createconfcontroller class.
+
 public class CreateConfController {
     @FXML
     private TextField title;

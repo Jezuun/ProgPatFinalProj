@@ -19,7 +19,7 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.util.List;
 
-//The conf overview controller class.
+
 public class ConfOverviewController {
     @FXML
     private TableView<Conference> conferenceList;

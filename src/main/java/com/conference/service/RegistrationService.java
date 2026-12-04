@@ -12,7 +12,7 @@ import java.util.Queue;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-//Registration, cancellation and waiting-list rules. Each operation is one transaction.
+//Registration cancellation and waiting-list rules. Each operation is one transaction
 public class RegistrationService {
     private static final Logger LOGGER = Logger.getLogger(RegistrationService.class.getName());
     private final WaitlistDao dao = new WaitlistDao();
@@ -59,7 +59,7 @@ public class RegistrationService {
         });
     }
 
-    // Fills any free seats, for example after the capacity goes up.
+    // Fills any free seats, for example after the capacity goes up
     public void promote(int conferenceId) {
         inTransaction(conn -> {
             fillSeats(conn, conferenceId);

@@ -3,7 +3,7 @@ package com.conference.service;
 import com.conference.model.Conference;
 import java.util.List;
 
-//Eligible only if no confirmed conference overlaps the target one.
+//Eligible only if no confirmed conference overlaps the target one
 public class NoConflictPolicy implements PromotionPolicy {
     @Override
     public boolean isEligible(Conference target, List<Conference> confirmed) {

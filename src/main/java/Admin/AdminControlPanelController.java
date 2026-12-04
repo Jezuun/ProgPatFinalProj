@@ -13,7 +13,7 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-// The admincontrolpanelcontroller class.
+
 public class AdminControlPanelController {
     @FXML
     private void openCreate(ActionEvent event){

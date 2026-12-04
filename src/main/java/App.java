@@ -11,7 +11,7 @@ import java.sql.ResultSet;
 import java.sql.Statement;
 import java.util.Scanner;
 
-// The app class.
+
 public class App extends Application {
 
     @Override
@@ -24,7 +24,7 @@ public class App extends Application {
         stage.show();
     }
 
-    // Creates the tables and sample data the first time the app runs.
+    // Creates the tables and sample data the first time the app runs
     private void setUpDatabase() throws Exception {
         try (Connection conn = Database.getConnection();
              Statement stmt = conn.createStatement()) {

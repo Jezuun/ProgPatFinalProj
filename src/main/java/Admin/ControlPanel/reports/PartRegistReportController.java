@@ -28,7 +28,7 @@ import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-// The part regist report controller class.
+
 public class PartRegistReportController {
     @FXML
     private TableView<User> participantList;

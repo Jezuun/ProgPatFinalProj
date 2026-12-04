@@ -25,7 +25,7 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.util.List;
 
-// The mywlcontroller class.
+
 public class MyWLController {
     private User currentUser;
     @FXML

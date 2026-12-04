@@ -27,7 +27,7 @@ import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.List;
 
-//The conflistcontroller class.
+
 public class ConfListController {
     private User currentUser;
     @FXML
