@@ -16,7 +16,9 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-
+/**
+ * This is the Admin Reports controller
+ */
 public class AdminReportsController {
     @FXML
     private ToggleButton lang;

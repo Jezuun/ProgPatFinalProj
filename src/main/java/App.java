@@ -11,7 +11,9 @@ import java.sql.ResultSet;
 import java.sql.Statement;
 import java.util.Scanner;
 
-
+/**
+ * This is the App
+ */
 public class App extends Application {
 
     @Override

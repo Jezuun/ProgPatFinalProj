@@ -25,7 +25,9 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.stream.Collectors;
-
+/**
+ * This is the Conference Occupancy Report controller
+ */
 public class ConfOccReportController {
     @FXML
     private TableView<Conference> conferenceList;

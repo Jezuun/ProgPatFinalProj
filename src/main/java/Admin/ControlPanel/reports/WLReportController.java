@@ -25,7 +25,9 @@ import java.io.IOException;
 import java.util.Comparator;
 import java.util.List;
 
-
+/**
+ * This is the Waiting List Report controller
+ */
 public class WLReportController {
     @FXML
     private TableView<Conference> conferenceList;

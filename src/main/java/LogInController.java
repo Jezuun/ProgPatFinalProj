@@ -16,7 +16,9 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-
+/**
+ * This is the LogIn controller
+ */
 public class LogInController {
 
     private final Validate validate = new Validate();

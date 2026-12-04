@@ -24,7 +24,9 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-
+/**
+ * This is the Unregistered Conference Report controller
+ */
 public class UnregistConfReportsController {
     @FXML
     private TableView<Conference> conferenceList;

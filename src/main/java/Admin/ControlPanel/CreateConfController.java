@@ -19,7 +19,9 @@ import javafx.stage.Stage;
 import java.io.IOException;
 
 
-
+/**
+ * This is the Create Conference controller
+ */
 public class CreateConfController {
     @FXML
     private TextField title;

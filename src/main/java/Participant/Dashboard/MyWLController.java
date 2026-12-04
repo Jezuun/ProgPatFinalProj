@@ -25,7 +25,9 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.util.List;
 
-
+/**
+ * This is the My Waiting List controller
+ */
 public class MyWLController {
     private User currentUser;
     @FXML

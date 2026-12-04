@@ -19,7 +19,9 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.util.List;
 
-
+/**
+ * This is the Conference Overview Report controller
+ */
 public class ConfOverviewController {
     @FXML
     private TableView<Conference> conferenceList;

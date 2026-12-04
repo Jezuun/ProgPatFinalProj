@@ -25,7 +25,9 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.util.List;
 
-
+/**
+ * This is the Conference Management controller
+ */
 public class ConfMngmtController {
 
     @FXML private TextField updTitle;

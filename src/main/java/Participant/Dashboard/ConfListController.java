@@ -27,7 +27,9 @@ import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.List;
 
-
+/**
+ * This is the Conference List controller
+ */
 public class ConfListController {
     private User currentUser;
     @FXML

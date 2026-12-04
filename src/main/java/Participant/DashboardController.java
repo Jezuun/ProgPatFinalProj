@@ -17,7 +17,9 @@ import javafx.stage.Stage;
 import javafx.event.ActionEvent;
 import java.io.IOException;
 
-
+/**
+ * This is the User Dashboard controller
+ */
 public class DashboardController {
     private User currentUser;
     @FXML
