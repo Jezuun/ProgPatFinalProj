@@ -8,28 +8,40 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="451.0" prefWidth="617.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Admin.ControlPanel.reports.PartRegistReportController">
+<AnchorPane prefHeight="451.0" prefWidth="617.0" xmlns="http://javafx.com/javafx/26"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="Admin.ControlPanel.reports.PartRegistReportController">
     <children>
         <TableView fx:id="participantList" prefHeight="451.0" prefWidth="123.0">
             <columns>
-                <TableColumn fx:id="participantName" prefWidth="121.33331298828125" text="\%ui.participant_list" />
+                <TableColumn fx:id="participantName" prefWidth="121.33331298828125"
+                    text="\%ui.participant_list" />
             </columns>
         </TableView>
-        <Label alignment="CENTER" layoutX="123.0" layoutY="52.0" prefHeight="17.0" prefWidth="477.0" text="\%ui.participant_registration_report">
+        <Label alignment="CENTER" layoutX="123.0" layoutY="52.0" prefHeight="17.0" prefWidth="477.0"
+            text="\%ui.participant_registration_report">
             <font>
                 <Font name="System Bold" size="18.0" />
             </font>
         </Label>
-        <Label alignment="CENTER" layoutX="123.0" layoutY="79.0" prefHeight="17.0" prefWidth="477.0" text="\%ui.select_a_participant_to_view" />
+        <Label alignment="CENTER" layoutX="123.0" layoutY="79.0" prefHeight="17.0" prefWidth="477.0"
+            text="\%ui.select_a_participant_to_view" />
         <Label layoutX="489.0" layoutY="14.0" text="\%ui.admin" />
-        <ToggleButton fx:id="lang" onAction="#toggleLang" layoutX="535.0" layoutY="10.0" mnemonicParsing="false" styleClass="language" stylesheets="@../../../../buttons.css" text="\%ui.language" />
-        <TableView fx:id="registrationTable" layoutX="193.0" layoutY="152.0" prefHeight="200.0" prefWidth="357.0">
+        <ToggleButton fx:id="lang" onAction="#toggleLang" layoutX="535.0" layoutY="10.0"
+            mnemonicParsing="false" styleClass="language" stylesheets="@../../../../buttons.css"
+            text="\%ui.language" />
+        <TableView fx:id="registrationTable" layoutX="193.0" layoutY="152.0" prefHeight="200.0"
+            prefWidth="357.0">
             <columns>
                 <TableColumn fx:id="conferenceColumn" prefWidth="244.0" text="\%ui.conferences" />
-                <TableColumn fx:id="statusColumn" minWidth="0.0" prefWidth="112.0" text="\%ui.status" />
+                <TableColumn fx:id="statusColumn" minWidth="0.0" prefWidth="112.0"
+                    text="\%ui.status" />
             </columns>
         </TableView>
-        <Button layoutX="308.0" layoutY="378.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="107.0" onAction="#view" styleClass="view" stylesheets="@../../../../buttons.css" text="\%ui.view" />
-        <Button layoutX="551.0" layoutY="404.0" mnemonicParsing="false" onAction="#goBack" styleClass="logout" stylesheets="@../../../../buttons.css" text="\%ui.return" />
+        <Button layoutX="308.0" layoutY="378.0" mnemonicParsing="false" prefHeight="25.0"
+            prefWidth="107.0" onAction="#view" styleClass="view"
+            stylesheets="@../../../../buttons.css" text="\%ui.view" />
+        <Button layoutX="551.0" layoutY="404.0" mnemonicParsing="false" onAction="#goBack"
+            styleClass="logout" stylesheets="@../../../../buttons.css" text="\%ui.return" />
     </children>
 </AnchorPane>

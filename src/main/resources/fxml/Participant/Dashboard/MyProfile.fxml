@@ -4,15 +4,19 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane prefHeight="363.0" prefWidth="518.0" stylesheets="@../../../buttons.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Participant.Dashboard.MyProfileController">
+<AnchorPane prefHeight="363.0" prefWidth="518.0" stylesheets="@../../../buttons.css"
+   xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
+   fx:controller="Participant.Dashboard.MyProfileController">
    <children>
-      <Label alignment="CENTER" layoutX="-1.0" layoutY="61.0" prefHeight="27.0" prefWidth="600.0" text="\%ui.my_profile">
+      <Label alignment="CENTER" layoutX="-1.0" layoutY="61.0" prefHeight="27.0" prefWidth="600.0"
+         text="\%ui.my_profile">
          <font>
             <Font name="System Bold" size="18.0" />
          </font>
       </Label>
-       <ToggleButton fx:id="lang" layoutX="500.0" layoutY="14.0" mnemonicParsing="false" onAction="#toggleLang" styleClass="language" text="\%ui.language" />
-       <Label layoutX="428.0" layoutY="18.0" text="\%ui.participant" />
+      <ToggleButton fx:id="lang" layoutX="500.0" layoutY="14.0" mnemonicParsing="false"
+         onAction="#toggleLang" styleClass="language" text="\%ui.language" />
+      <Label layoutX="428.0" layoutY="18.0" text="\%ui.participant" />
       <VBox layoutX="79.0" layoutY="100.0" prefHeight="179.0" prefWidth="296.0" spacing="10.0">
          <children>
             <Label fx:id="fullName" prefHeight="17.0" prefWidth="295.0" text="\%ui.full_name_2" />
@@ -21,29 +25,32 @@
             <Label prefHeight="17.0" prefWidth="298.0" text="\%ui.password" />
          </children>
       </VBox>
-      <Button layoutX="238.0" layoutY="279.0" mnemonicParsing="false" onAction="#update" prefHeight="25.0" prefWidth="124.0" styleClass="update" text="\%ui.update" />
+      <Button layoutX="238.0" layoutY="279.0" mnemonicParsing="false" onAction="#update"
+         prefHeight="25.0" prefWidth="124.0" styleClass="update" text="\%ui.update" />
       <VBox layoutX="381.0" layoutY="100.0" prefHeight="179.0" prefWidth="100.0" spacing="3.0">
          <children>
-            <TextField fx:id="fullNameTF"  promptText="\%ui.input_to_update" />
+            <TextField fx:id="fullNameTF" promptText="\%ui.input_to_update" />
             <TextField fx:id="emailTF" promptText="\%ui.input_to_update" />
             <TextField fx:id="ageTF" promptText="\%ui.input_to_update" />
             <HBox spacing="5">
                <children>
                   <PasswordField fx:id="passwordPF"
-                                 promptText="\%ui.new_password"
-                                 prefWidth="100"/>
+                     promptText="\%ui.new_password"
+                     prefWidth="100" />
 
                   <TextField fx:id="passwordTF"
-                             promptText="\%ui.new_password"
-                             prefWidth="100"
-                             visible="false"
-                             managed="false"/>
+                     promptText="\%ui.new_password"
+                     prefWidth="100"
+                     visible="false"
+                     managed="false" />
                </children>
             </HBox>
-            <ToggleButton fx:id="viewPasswd" mnemonicParsing="false" onAction="#viewPassword" prefHeight="25.0" prefWidth="100.0" styleClass="login" text="\%ui.view_password" />
+            <ToggleButton fx:id="viewPasswd" mnemonicParsing="false" onAction="#viewPassword"
+               prefHeight="25.0" prefWidth="100.0" styleClass="login" text="\%ui.view_password" />
          </children>
       </VBox>
-      <Button layoutX="500.0" layoutY="314.0" mnemonicParsing="false" onAction="#goBack" prefHeight="25.0" prefWidth="68.0" styleClass="logout" text="\%ui.return" />
+      <Button layoutX="500.0" layoutY="314.0" mnemonicParsing="false" onAction="#goBack"
+         prefHeight="25.0" prefWidth="68.0" styleClass="logout" text="\%ui.return" />
    </children>
 
 </AnchorPane>
