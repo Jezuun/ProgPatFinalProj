@@ -25,7 +25,7 @@ import java.io.IOException;
 import java.util.Comparator;
 import java.util.List;
 
-/** The wlreport controller class. */
+// The wlreport controller class.
 public class WLReportController {
     @FXML
     private TableView<Conference> conferenceList;

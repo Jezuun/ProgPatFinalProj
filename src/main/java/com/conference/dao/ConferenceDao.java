@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/** The conference dao class. */
+// The conference dao class.
 public class ConferenceDao {
     private static final Logger LOGGER = Logger.getLogger(ConferenceDao.class.getName());
 

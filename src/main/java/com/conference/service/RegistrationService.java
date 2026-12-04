@@ -59,7 +59,7 @@ public class RegistrationService {
         });
     }
 
-    /** Fills any free seats, for example after the capacity goes up. */
+    // Fills any free seats, for example after the capacity goes up.
     public void promote(int conferenceId) {
         inTransaction(conn -> {
             fillSeats(conn, conferenceId);

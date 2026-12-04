@@ -25,7 +25,7 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.util.List;
 
-/** The conf part report controller class. */
+// The conf part report controller class.
 public class ConfPartReportController {
 
     @FXML

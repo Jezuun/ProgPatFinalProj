@@ -5,7 +5,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-/** The database class. */
+// The database class.
 public class Database {
     private static String dbUrl = "jdbc:sqlite:conference.db";
 

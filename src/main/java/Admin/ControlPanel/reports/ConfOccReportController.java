@@ -26,7 +26,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-/** The conf occ report controller class. */
+// The conf occ report controller class.
 public class ConfOccReportController {
     @FXML
     private TableView<Conference> conferenceList;

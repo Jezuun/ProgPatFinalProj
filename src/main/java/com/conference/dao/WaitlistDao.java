@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Queue;
 
-/** SQL used inside registration transactions. The caller owns the connection. */
+// SQL used inside registration transactions. The caller owns the connection.
 public class WaitlistDao {
 
     public Conference findConference(Connection conn, int id) throws SQLException {
@@ -56,7 +56,7 @@ public class WaitlistDao {
         }
     }
 
-    /** User ids on the waiting list, first in line first. */
+    // User ids on the waiting list, first in line first.
     public Queue<Integer> waitingUsers(Connection conn, int conferenceId) throws SQLException {
         String sql = "SELECT user_id FROM registrations WHERE conference_id = ? AND status = 'WAITLISTED' "
                 + "ORDER BY waitlist_position, registration_id";
