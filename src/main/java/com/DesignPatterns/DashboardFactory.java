@@ -3,7 +3,7 @@ package com.DesignPatterns;
 import com.conference.i18n.I18n;
 import com.conference.model.Role;
 
-/** The dashboard factory class. */
+//The dashboard factory class.
 public class DashboardFactory {
     public static String getPath(Role role) {
         if(role == Role.ADMINISTRATOR)

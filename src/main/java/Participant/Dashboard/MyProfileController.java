@@ -19,7 +19,7 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-/** The my profile controller class. */
+//The myprofilecontroller class.
 public class MyProfileController {
     private User currentUser;
     @FXML

@@ -21,7 +21,7 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-/** The sign up controller class. */
+// The signup controller class.
 public class SignUpController {
     @FXML
     private TextField fullName;
