@@ -16,8 +16,8 @@ INSERT INTO user_credentials (user_id, password_hash) VALUES
     (5, '0b14d501a594442a01c6859541bcb3e8164d183d32937b851835442f69d5c94e');
 
 INSERT INTO conferences (conference_id, title, capacity, start_date_time, end_date_time, location) VALUES
-    (1, 'Food',     100, '2026-12-01T09:00:00', '2026-12-01T17:00:00', 'D-210'),
-    (2, 'Javaa',   2, '2026-12-10T10:00:00', '2026-12-10T15:00:00', 'D-243'),
+    (1, 'Food Interactions',     100, '2026-12-01T09:00:00', '2026-12-01T17:00:00', 'D-210'),
+    (2, 'Java Study',   2, '2026-12-10T10:00:00', '2026-12-10T15:00:00', 'D-243'),
     (3, 'C# study',     50, '2026-12-10T12:00:00', '2026-12-10T16:00:00', 'D-239');
 
 INSERT INTO registrations (user_id, conference_id, status, waitlist_position, registration_date) VALUES
