@@ -25,7 +25,7 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.util.List;
 
-//The myregistscontroller class.
+/** The my regists controller class. */
 public class MyRegistsController {
     private User currentUser;
     @FXML

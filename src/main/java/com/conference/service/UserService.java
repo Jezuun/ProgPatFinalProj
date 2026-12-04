@@ -5,7 +5,7 @@ import com.conference.model.Role;
 import com.conference.model.User;
 import com.conference.validation.Validate;
 
-/** Account rules for sign-up and profile changes. */
+//account rules for sign up
 public class UserService {
     private static final String EMAIL = "^[A-Za-z0-9._]+@[A-Za-z0-9.]+\\.[A-Za-z]{2,}$";
     private final UserDao dao = new UserDao();
@@ -18,7 +18,7 @@ public class UserService {
         dao.create(new User(0, name, email, age, Role.PARTICIPANT), Validate.hash(password));
     }
 
-    /** Blank fields keep their current value. Everything is checked before anything is saved. */
+    //Blank fields keep their current value everything is checked before anything is saved
     public User updateProfile(User current, String name, String email, String age, String password) {
         String newName = name.isBlank() ? current.getFullName() : name.trim();
         String newEmail = email.isBlank() ? current.getEmail() : email.trim();
