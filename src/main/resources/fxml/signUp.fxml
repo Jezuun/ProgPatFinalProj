@@ -15,7 +15,7 @@
             <Font name="System Bold" size="18.0" />
          </font>
       </Label>
-      <ToggleButton layoutX="495.0" layoutY="14.0" mnemonicParsing="false" prefHeight="25.0"
+      <ToggleButton fx:id="lang" layoutX="495.0" layoutY="14.0" mnemonicParsing="false" prefHeight="25.0" onAction="#toggleLang"
          prefWidth="90.0" styleClass="language" text="\%ui.language" />
       <Button layoutX="248.0" layoutY="344.0" mnemonicParsing="false" onAction="#createUser"
          prefHeight="25.0" prefWidth="105.0" styleClass="signup" text="\%ui.sign_up_2" />

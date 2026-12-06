@@ -1,3 +1,4 @@
+import Participant.DashboardController;
 import com.conference.service.UserService;
 import com.conference.service.ServiceException;
 import com.conference.exception.DataAccessException;
@@ -12,11 +13,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
-import javafx.scene.control.PasswordField;
-import javafx.scene.control.Spinner;
-import javafx.scene.control.SpinnerValueFactory;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -35,7 +32,10 @@ public class SignUpController {
     private Spinner<Integer> age;
     @FXML
     private PasswordField passwd;
+    @FXML
+    private ToggleButton lang;
     private final UserDao userDao = new UserDao();
+
 
     @FXML
     private void initialize() {
@@ -61,7 +61,9 @@ public class SignUpController {
 
     private void openLogin(ActionEvent event) {
         try {
-            Parent root = FXMLLoader.load(getClass().getResource("/fxml/Login.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/Login.fxml"));
+            Parent root = loader.load();
+
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.setScene(new Scene(I18n.apply(root)));
             stage.setTitle(I18n.get("msg.login"));
@@ -77,5 +79,10 @@ public class SignUpController {
         alert.setHeaderText(null);
         alert.setContentText(message);
         alert.showAndWait();
+    }
+
+    @FXML
+    public void toggleLang() {
+        I18n.toggle(lang.getScene().getRoot());
     }
 }
