@@ -124,7 +124,6 @@ public class MyWLController {
             stage.setScene(new Scene(I18n.apply(root)));
             stage.setTitle(I18n.get("msg.user_dashboard"));
         } catch (IOException e) {
-            java.util.logging.Logger.getLogger(getClass().getName()).log(java.util.logging.Level.SEVERE, "screen load failed", e);
             showMessage(Alert.AlertType.ERROR, I18n.get("msg.error"), I18n.get("msg.could_not_return_to_user_dashboard"));
         }
     }

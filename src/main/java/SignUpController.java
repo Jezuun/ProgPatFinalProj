@@ -68,7 +68,6 @@ public class SignUpController {
             stage.setScene(new Scene(I18n.apply(root)));
             stage.setTitle(I18n.get("msg.login"));
         } catch (IOException e) {
-            java.util.logging.Logger.getLogger(getClass().getName()).log(java.util.logging.Level.SEVERE, "screen load failed", e);
             showMessage(Alert.AlertType.ERROR, I18n.get("msg.error"), I18n.get("msg.could_not_open_the_login_screen"));
         }
     }

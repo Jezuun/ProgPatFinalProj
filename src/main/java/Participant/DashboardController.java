@@ -36,6 +36,7 @@ public class DashboardController {
     @FXML
     private void logOut(ActionEvent event) {
         openScreen(event, "/fxml/Login.fxml", I18n.get("msg.login"), I18n.get("msg.could_not_log_out"), 0);
+        openScreen(event, "/fxml/Login.fxml", I18n.get("msg.login"), I18n.get("msg.could_not_log_out"), 0);
     }
 
     @FXML
@@ -107,7 +108,6 @@ public class DashboardController {
             stage.setScene(new Scene(I18n.apply(root)));
             stage.setTitle(title);
         } catch (IOException e) {
-            java.util.logging.Logger.getLogger(getClass().getName()).log(java.util.logging.Level.SEVERE, "screen load failed", e);
             showMessage(Alert.AlertType.ERROR, I18n.get("msg.error"), errorMsg);
         }
     }

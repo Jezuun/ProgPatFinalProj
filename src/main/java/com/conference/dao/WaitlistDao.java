@@ -61,7 +61,7 @@ public class WaitlistDao {
         }
     }
 
-    // User ids on the waiting list, first in line first
+    //user ids on the waiting list  first in line
     public Queue<Integer> waitingUsers(Connection conn, int conferenceId) throws SQLException {
         String sql = "SELECT user_id FROM registrations WHERE conference_id = ? AND status = 'WAITLISTED' "
                 + "ORDER BY waitlist_position, registration_id";

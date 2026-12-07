@@ -44,7 +44,7 @@ public class ConfOccReportController {
 
     private final ObservableList<Conference> list = FXCollections.observableArrayList();
 
-    // conference id -> number of confirmed seats, built once per load
+    //conference id -> number of confirmed seats
     private Map<Integer, Long> confirmedCounts = Map.of();
 
     @FXML
@@ -60,7 +60,7 @@ public class ConfOccReportController {
         try {
             List<Registration> registrations = RegistrationDao.findAll();
 
-            // count confirmed registrations per conference in one pass
+            //count confirmed registrations per conference in one pass
             confirmedCounts = registrations.stream()
                     .filter(r -> r.getStatus() == RegistrationStatus.CONFIRMED)
                     .collect(Collectors.groupingBy(Registration::getConferenceId, Collectors.counting()));
@@ -108,7 +108,6 @@ public class ConfOccReportController {
             stage.setScene(new Scene(I18n.apply(root)));
             stage.setTitle(I18n.get("msg.admin_reports"));
         } catch (IOException e) {
-            java.util.logging.Logger.getLogger(getClass().getName()).log(java.util.logging.Level.SEVERE, "screen load failed", e);
             showMessage(Alert.AlertType.ERROR, I18n.get("msg.error"), I18n.get("msg.could_not_return_to_the_admin_reports"));
         }
     }

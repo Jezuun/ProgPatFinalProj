@@ -17,7 +17,7 @@ public final class Session {
 
     public static void setUser(User signedIn) { user = signedIn; }
 
-    //Refuses anyone who is not an administrator
+    //refuse anyone who isnot an administrator
     public static void requireAdmin(User actor) {
         if (actor == null || actor.getRole() != Role.ADMINISTRATOR) {
             throw new ServiceException("error.adminOnly");

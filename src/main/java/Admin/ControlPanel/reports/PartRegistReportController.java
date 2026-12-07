@@ -47,7 +47,7 @@ public class PartRegistReportController {
     @FXML
     private ToggleButton lang;
 
-    // One line of the right-hand table: a conference title and the participant's status in it.
+    //one line of the right-hand table: a conference title and the participant's status in it
     public record Row(String conference, String status) {}
 
     private final ObservableList<User> participants = FXCollections.observableArrayList();
@@ -92,11 +92,11 @@ public class PartRegistReportController {
     private void loadRegistrations(User user) {
         rows.clear();
         try {
-            // conference id -> conference, so each registration can be looked up quickly
+            //conference id -> conference so each registration can be looked up quickly
             Map<Integer, Conference> conferencesById = ConferenceDao.getConferenceNames().stream()
                     .collect(Collectors.toMap(Conference::getConferenceId, Function.identity()));
 
-            // confirmed first, then waitlisted; alphabetical within each group
+            //confirmed first then waitlisted alphabetical within each group
             List<Row> result = RegistrationDao.findAll().stream()
                     .filter(r -> r.getUserId() == user.getUserId())
                     .filter(r -> r.getStatus() == RegistrationStatus.CONFIRMED
@@ -136,7 +136,6 @@ public class PartRegistReportController {
             stage.setScene(new Scene(I18n.apply(root)));
             stage.setTitle(I18n.get("msg.admin_reports"));
         } catch (IOException e) {
-            java.util.logging.Logger.getLogger(getClass().getName()).log(java.util.logging.Level.SEVERE, "screen load failed", e);
             showMessage(Alert.AlertType.ERROR, I18n.get("msg.error"), I18n.get("msg.could_not_return_to_the_admin_reports"));
         }
     }

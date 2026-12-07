@@ -9,7 +9,6 @@ import java.util.List;
  * @author Jesse
  */
 @FunctionalInterface
-//The promotion policy interface
 public interface PromotionPolicy {
     boolean isEligible(Conference target, List<Conference> confirmed);
 }

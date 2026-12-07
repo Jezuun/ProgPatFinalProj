@@ -63,7 +63,7 @@ public class RegistrationService {
         });
     }
 
-    // Fills any free seats, for example after the capacity goes up
+    //fills any free seats evn after the capacity goes up
     public void promote(int conferenceId) {
         inTransaction(conn -> {
             fillSeats(conn, conferenceId);
@@ -82,7 +82,7 @@ public class RegistrationService {
                 dao.save(conn, userId, conferenceId, RegistrationStatus.CONFIRMED, null);
                 free--;
             } else {
-                // skipped people stay on the list in the same order
+                //skipped people stay on the list in the same order
                 dao.save(conn, userId, conferenceId, RegistrationStatus.WAITLISTED, position++);
             }
         }

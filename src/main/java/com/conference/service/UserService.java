@@ -22,7 +22,7 @@ public class UserService {
         dao.create(new User(0, name, email, age, Role.PARTICIPANT), Validate.hash(password));
     }
 
-    //Blank fields keep their current value everything is checked before anything is saved
+    //blank fields keep their current value
     public User updateProfile(User current, String name, String email, String age, String password) {
         String newName = name.isBlank() ? current.getFullName() : name.trim();
         String newEmail = email.isBlank() ? current.getEmail() : email.trim();

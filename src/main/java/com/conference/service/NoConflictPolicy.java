@@ -11,7 +11,7 @@ import java.util.List;
 public class NoConflictPolicy implements PromotionPolicy {
     @Override
     public boolean isEligible(Conference target, List<Conference> confirmed) {
-        // ISO date-time strings in the same format sort chronologically
+        //ISO date-time strings in the same format sort chronologically
         return confirmed.stream()
                 .filter(c -> c.getConferenceId() != target.getConferenceId())
                 .noneMatch(c -> c.getStartDateTime().compareTo(target.getEndDateTime()) < 0
