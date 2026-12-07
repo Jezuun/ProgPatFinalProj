@@ -69,7 +69,7 @@ public class RegistrationDao {
             if (reg.getWaitlistPosition() != null) {
                 stmt.setInt(4, reg.getWaitlistPosition());
             } else {
-                stmt.setNull(4, 4);
+                stmt.setNull(4, java.sql.Types.INTEGER);
             }
             stmt.setString(5, reg.getRegistrationDate());
             stmt.executeUpdate();
@@ -88,7 +88,7 @@ public class RegistrationDao {
             if (waitlistPosition != null) {
                 stmt.setInt(2, waitlistPosition);
             } else {
-                stmt.setNull(2, 4);
+                stmt.setNull(2, java.sql.Types.INTEGER);
             }
             stmt.setInt(3, userId);
             stmt.setInt(4, conferenceId);

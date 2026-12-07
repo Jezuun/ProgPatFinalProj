@@ -17,6 +17,7 @@ import java.util.Queue;
  * @author Jesse
  */
 public class WaitlistDao {
+    // ? is a blank in the SQL that java fills later in save
 
     public Conference findConference(Connection conn, int id) throws SQLException {
         try (PreparedStatement s = conn.prepareStatement("SELECT * FROM conferences WHERE conference_id = ?")) {
@@ -61,7 +62,7 @@ public class WaitlistDao {
         }
     }
 
-    //user ids on the waiting list  first in line
+    // User ids on the waiting list, first in line first
     public Queue<Integer> waitingUsers(Connection conn, int conferenceId) throws SQLException {
         String sql = "SELECT user_id FROM registrations WHERE conference_id = ? AND status = 'WAITLISTED' "
                 + "ORDER BY waitlist_position, registration_id";

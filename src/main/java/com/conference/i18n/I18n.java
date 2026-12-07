@@ -31,7 +31,7 @@ public final class I18n {
         return ResourceBundle.getBundle("i18n.messages", locale).getString(key);
     }
 
-    //formats a stored ISO date-time for the current language
+    // Formats a stored date-time for the current language
     public static String date(String iso) {
         return LocalDateTime.parse(iso)
                 .format(DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT).withLocale(locale));

@@ -47,7 +47,7 @@ public class PartRegistReportController {
     @FXML
     private ToggleButton lang;
 
-    //one line of the right-hand table: a conference title and the participant's status in it
+    // One line of the right-hand table: a conference title and the participant's status in it.
     public record Row(String conference, String status) {}
 
     private final ObservableList<User> participants = FXCollections.observableArrayList();
@@ -90,18 +90,20 @@ public class PartRegistReportController {
     }
 
     private void loadRegistrations(User user) {
-        rows.clear();
+        rows.clear(); //empty the table
+        // Keeps only this user's confirmed/waitlisted registrations, sorts them (confirmed first,
+        // then by title), and turns each one into a row of conference title + status
         try {
-            //conference id -> conference so each registration can be looked up quickly
+            // conference id -> conference, so each registration can be looked up quickly
             Map<Integer, Conference> conferencesById = ConferenceDao.getConferenceNames().stream()
-                    .collect(Collectors.toMap(Conference::getConferenceId, Function.identity()));
+                    .collect(Collectors.toMap(Conference::getConferenceId, Function.identity()));//function identity = use the conf obj unchanged
 
-            //confirmed first then waitlisted alphabetical within each group
+            // confirmed first, then waitlisted; alphabetical within each group
             List<Row> result = RegistrationDao.findAll().stream()
                     .filter(r -> r.getUserId() == user.getUserId())
                     .filter(r -> r.getStatus() == RegistrationStatus.CONFIRMED
                             || r.getStatus() == RegistrationStatus.WAITLISTED)
-                    .filter(r -> conferencesById.containsKey(r.getConferenceId()))
+                    .filter(r -> conferencesById.containsKey(r.getConferenceId()))//checks if conferenceKey is in the map
                     .sorted(Comparator.comparing(Registration::getStatus)
                             .thenComparing(r -> conferencesById.get(r.getConferenceId()).getTitle()))
                     .map(r -> new Row(
@@ -136,6 +138,7 @@ public class PartRegistReportController {
             stage.setScene(new Scene(I18n.apply(root)));
             stage.setTitle(I18n.get("msg.admin_reports"));
         } catch (IOException e) {
+            java.util.logging.Logger.getLogger(getClass().getName()).log(java.util.logging.Level.SEVERE, "screen load failed", e);
             showMessage(Alert.AlertType.ERROR, I18n.get("msg.error"), I18n.get("msg.could_not_return_to_the_admin_reports"));
         }
     }

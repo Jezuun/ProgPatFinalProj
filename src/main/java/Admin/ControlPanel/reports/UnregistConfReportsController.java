@@ -61,14 +61,14 @@ public class UnregistConfReportsController {
     private void loadConferenceList() {
         list.clear();
         try {
-            //ids of conferences that have at least one confirmed or waitlisted participant
+            // ids of conferences that have at least one confirmed or waitlisted participant
             Set<Integer> activeIds = RegistrationDao.findAll().stream()
                     .filter(r -> r.getStatus() == RegistrationStatus.CONFIRMED
                             || r.getStatus() == RegistrationStatus.WAITLISTED)
                     .map(Registration::getConferenceId)
                     .collect(Collectors.toSet());
 
-            //keep only the conferences that arent in that set
+            // keep only the conferences that are not in that set
             List<Conference> unregistered = ConferenceDao.getConferenceNames().stream()
                     .filter(c -> !activeIds.contains(c.getConferenceId()))
                     .sorted(Comparator.comparing(Conference::getStartDateTime))
@@ -109,6 +109,7 @@ public class UnregistConfReportsController {
             stage.setScene(new Scene(I18n.apply(root)));
             stage.setTitle(I18n.get("msg.admin_reports"));
         } catch (IOException e) {
+            java.util.logging.Logger.getLogger(getClass().getName()).log(java.util.logging.Level.SEVERE, "screen load failed", e);
             showMessage(Alert.AlertType.ERROR, I18n.get("msg.error"), I18n.get("msg.could_not_return_to_the_admin_reports"));
         }
     }

@@ -4,7 +4,7 @@ import com.conference.model.Role;
 import com.conference.model.User;
 
 /**
- * signed in user
+ * signed-in user
  *
  * @author Jesse
  */
@@ -17,7 +17,7 @@ public final class Session {
 
     public static void setUser(User signedIn) { user = signedIn; }
 
-    //refuse anyone who isnot an administrator
+    //Refuses anyone who is not an administrator
     public static void requireAdmin(User actor) {
         if (actor == null || actor.getRole() != Role.ADMINISTRATOR) {
             throw new ServiceException("error.adminOnly");

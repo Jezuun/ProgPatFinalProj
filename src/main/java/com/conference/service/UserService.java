@@ -11,7 +11,8 @@ import com.conference.validation.Validate;
  * @author Jesse
  */
 public class UserService {
-    private static final String EMAIL = "^[A-Za-z0-9._]+@[A-Za-z0-9.]+\\.[A-Za-z]{2,}$";
+    private static final String EMAIL = "^[A-Za-z0-9._]+@[A-Za-z0-9.]+\\.[A-Za-z]{2,}$"; // Regex A-z input @ a-z input . a-z input 2 = minimum of 2 letters after the .
+                                                                                            // $ = end of text
     private final UserDao dao = new UserDao();
 
     public void signUp(String name, String email, int age, String password) {
@@ -22,7 +23,7 @@ public class UserService {
         dao.create(new User(0, name, email, age, Role.PARTICIPANT), Validate.hash(password));
     }
 
-    //blank fields keep their current value
+    //Blank fields keep their current value everything is checked before anything is saved
     public User updateProfile(User current, String name, String email, String age, String password) {
         String newName = name.isBlank() ? current.getFullName() : name.trim();
         String newEmail = email.isBlank() ? current.getEmail() : email.trim();

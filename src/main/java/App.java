@@ -28,20 +28,20 @@ public class App extends Application {
         stage.show();
     }
 
-    //creates the tbles and sample data the first time the app runs
+    // Creates the tables and sample data the first time the app runs
     private void setUpDatabase() throws Exception {
         try (Connection conn = Database.getConnection();
              Statement stmt = conn.createStatement()) {
             ResultSet rs = stmt.executeQuery(
                     "SELECT name FROM sqlite_master WHERE type='table' AND name='users'");
-            if (!rs.next()) { // no tables yet
-                runScript(stmt, "/db/schema.sql");// create the tables
-                runScript(stmt, "/db/seed.sql");// add the sample data
+            if (!rs.next()) {                       // no tables yet
+                runScript(stmt, "/db/schema.sql");  // create the tables
+                runScript(stmt, "/db/seed.sql");    // add the sample data
             }
         }
     }
 
-    //reads a sql file and runs each statement each ends with;
+    // Reads a .sql file and runs each statement (each one ends with a ;)
     private void runScript(Statement stmt, String fileName) throws Exception {
         InputStream file = App.class.getResourceAsStream(fileName);
         Scanner scanner = new Scanner(file).useDelimiter(";");

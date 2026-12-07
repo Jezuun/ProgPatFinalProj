@@ -44,29 +44,30 @@ public class ConfOccReportController {
 
     private final ObservableList<Conference> list = FXCollections.observableArrayList();
 
-    //conference id -> number of confirmed seats
+    // conference id -> number of confirmed seats, built once per load
+    //Long because collectors counting always returns a long
     private Map<Integer, Long> confirmedCounts = Map.of();
 
     @FXML
     private void initialize() {
         conferenceName.setCellValueFactory(
-                cell -> new SimpleStringProperty(cell.getValue().getTitle()));
-        conferenceList.setItems(list);
+                cell -> new SimpleStringProperty(cell.getValue().getTitle())); // tells the table column what to show
+        conferenceList.setItems(list); //connects table to list -> anything in the list gets shown in the table automatically
         loadConferenceList();
     }
 
     private void loadConferenceList() {
-        list.clear();
+        list.clear(); //gets rid of duplicates and reloads table
         try {
-            List<Registration> registrations = RegistrationDao.findAll();
+            List<Registration> registrations = RegistrationDao.findAll(); //gets every registration (users, confs, statuses,etc.)
 
-            //count confirmed registrations per conference in one pass
+            // count confirmed registrations per conference in one pass
             confirmedCounts = registrations.stream()
                     .filter(r -> r.getStatus() == RegistrationStatus.CONFIRMED)
-                    .collect(Collectors.groupingBy(Registration::getConferenceId, Collectors.counting()));
+                    .collect(Collectors.groupingBy(Registration::getConferenceId, Collectors.counting())); //sorts into buckets via conf id
 
             List<Conference> conferences = ConferenceDao.getConferenceNames().stream()
-                    .sorted(Comparator.comparing(Conference::getTitle))
+                    .sorted(Comparator.comparing(Conference::getTitle))// sorts from a-z
                     .toList();
             list.addAll(conferences);
         } catch (RuntimeException e) {
@@ -82,12 +83,12 @@ public class ConfOccReportController {
             return;
         }
 
-        long occupied = confirmedCounts.getOrDefault(selected.getConferenceId(), 0L);
-        int capacity = selected.getCapacity();
-        double ratio = capacity > 0 ? (double) occupied / capacity : 0;
+        long occupied = confirmedCounts.getOrDefault(selected.getConferenceId(), 0L); //id 2 schema sql confId
+        int capacity = selected.getCapacity();// id 3 schema sql capacity
+        double ratio = capacity > 0 ? (double) occupied / capacity : 0; //eg 0.7 -> 7/10
 
-        NumberFormat percent = NumberFormat.getPercentInstance(Locale.getDefault());
-        percent.setMaximumFractionDigits(1);
+        NumberFormat percent = NumberFormat.getPercentInstance(Locale.getDefault()); //format in locale bc english = 6.2% french = 6,2%
+        percent.setMaximumFractionDigits(1); //makes percent show only one number after decimal (1)
 
         occupiedLabel.setText(I18n.get("msg.number_of_occupied_seats") + " " + occupied + " / " + capacity);
         percentageLabel.setText(I18n.get("msg.percentage_of_occupied_seats") + " " + percent.format(ratio));
@@ -108,6 +109,7 @@ public class ConfOccReportController {
             stage.setScene(new Scene(I18n.apply(root)));
             stage.setTitle(I18n.get("msg.admin_reports"));
         } catch (IOException e) {
+            java.util.logging.Logger.getLogger(getClass().getName()).log(java.util.logging.Level.SEVERE, "screen load failed", e);
             showMessage(Alert.AlertType.ERROR, I18n.get("msg.error"), I18n.get("msg.could_not_return_to_the_admin_reports"));
         }
     }
